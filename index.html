@@ -282,10 +282,10 @@ section {
   position: absolute;
   pointer-events: none;
   user-select: none;
-  will-change: transform;
   z-index: 1;
   filter: drop-shadow(0 24px 36px rgba(13, 11, 26, 0.16));
 }
+.botanical[data-speed] { will-change: transform; }
 .theme-dark .botanical {
   filter: drop-shadow(0 32px 48px rgba(8, 2, 24, 0.45));
 }
@@ -612,14 +612,8 @@ p { text-wrap: pretty; }
   left: -5vw;
   bottom: -4vw;
   transform-origin: 50% 50%;
-  -webkit-mask-image:
-    radial-gradient(ellipse 84% 84% at 50% 46%, #000 58%, rgba(0, 0, 0, 0.7) 78%, transparent 100%),
-    linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.5) 12%, #000 28%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    radial-gradient(ellipse 84% 84% at 50% 46%, #000 58%, rgba(0, 0, 0, 0.7) 78%, transparent 100%),
-    linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.5) 12%, #000 28%);
-  mask-composite: intersect;
+  -webkit-mask-image: radial-gradient(ellipse 80% 78% at 50% 45%, #000 54%, rgba(0, 0, 0, 0.65) 75%, transparent 98%);
+  mask-image: radial-gradient(ellipse 80% 78% at 50% 45%, #000 54%, rgba(0, 0, 0, 0.65) 75%, transparent 98%);
 }
 
 /* 1. ABOUT US */
@@ -757,8 +751,8 @@ p { text-wrap: pretty; }
 }
 
 @media (max-width: 759px) {
-  section { padding: 112px var(--pad) 64px; }
-  .s-hero { padding-top: 104px; padding-bottom: 224px; }
+  section { padding: 104px var(--pad) 64px; }
+  .s-hero { padding-top: 88px; padding-bottom: 192px; }
   .hero__title { font-size: clamp(32px, 9.2vw, 46px); }
   .section__title { font-size: clamp(26px, 7vw, 36px); }
   .num { font-size: clamp(52px, 14vw, 80px); margin-bottom: 12px; }
@@ -774,7 +768,7 @@ p { text-wrap: pretty; }
   .nav__cta { padding: 8px 12px; font-size: 13px; }
   .hero__actions { flex-direction: column; align-items: stretch; }
   .hero__actions .btn { width: 100%; }
-  .flower--hero-lily { width: 58vw; left: -8vw; bottom: -3vw; opacity: 0.92; }
+  .flower--hero-lily { width: 56vw; left: -6vw; bottom: 0; opacity: 0.94; }
   .flower--origin-hang { width: 54vw; left: -10vw; top: -4vw; opacity: 0.36; }
   .flower--origin-leaf { width: 70vw; right: -22vw; left: auto; bottom: -8vw; opacity: 0.30; }
   .flower--creation-petals { width: 60vw; right: -16vw; top: -4vw; opacity: 0.28; }
