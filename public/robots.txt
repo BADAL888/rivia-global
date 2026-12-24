@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://riviaglobal.com/sitemap.xml
