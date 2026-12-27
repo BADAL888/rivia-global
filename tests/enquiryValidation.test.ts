@@ -28,13 +28,33 @@ describe('validateEnquiry', () => {
   });
 
   it('accepts optional destinationPort as empty string or omitted', () => {
-    const result = validateEnquiry({
+    const emptyPort = validateEnquiry({
       ...validPayload,
       destinationPort: '',
     });
+    expect(emptyPort.ok).toBe(true);
+    if (emptyPort.ok) {
+      expect(emptyPort.data.destinationPort).toBe('');
+    }
+
+    const { destinationPort: _omitted, ...withoutPort } = validPayload;
+    const omittedPort = validateEnquiry(withoutPort);
+    expect(omittedPort.ok).toBe(true);
+    if (omittedPort.ok) {
+      expect(omittedPort.data.destinationPort).toBe('');
+    }
+  });
+
+  it('strips newlines and control chars from single-line fields while keeping multiline notes', () => {
+    const result = validateEnquiry({
+      ...validPayload,
+      companyName: 'Acme\r\nFoods\tLtd',
+      additionalMessage: 'Line one\r\nLine two',
+    });
     expect(result.ok).toBe(true);
     if (result.ok) {
-      expect(result.data.destinationPort).toBe('');
+      expect(result.data.companyName).toBe('Acme Foods Ltd');
+      expect(result.data.additionalMessage).toBe('Line one\nLine two');
     }
   });
 
@@ -56,18 +76,22 @@ describe('validateEnquiry', () => {
     }
   });
 
-  it('rejects honeypot-filled or impossibly fast bot submissions', () => {
+  it('rejects honeypot-filled, whitespace-only honeypot handling, and timing boundary submissions', () => {
     const honeypotResult = validateEnquiry({
       ...validPayload,
       website: 'https://spam.example',
     });
     expect(honeypotResult.ok).toBe(false);
 
-    const fastResult = validateEnquiry({
+    const whitespaceHoneypot = validateEnquiry({
       ...validPayload,
-      submittedAfterMs: 400,
+      website: '   ',
     });
-    expect(fastResult.ok).toBe(false);
+    expect(whitespaceHoneypot.ok).toBe(true);
+
+    expect(validateEnquiry({ ...validPayload, submittedAfterMs: 1199 }).ok).toBe(false);
+    expect(validateEnquiry({ ...validPayload, submittedAfterMs: Number.NaN }).ok).toBe(false);
+    expect(validateEnquiry({ ...validPayload, submittedAfterMs: 1200 }).ok).toBe(true);
 
     const fastEmptyResult = validateEnquiry({
       fullName: '',
@@ -79,9 +103,9 @@ describe('validateEnquiry', () => {
     }
   });
 
-  it('rejects oversized fields and non-object inputs', () => {
-    const nonObject = validateEnquiry(null);
-    expect(nonObject.ok).toBe(false);
+  it('rejects oversized fields, arrays, and non-object inputs', () => {
+    expect(validateEnquiry(null).ok).toBe(false);
+    expect(validateEnquiry(['a', 'b']).ok).toBe(false);
 
     const oversized = validateEnquiry({
       ...validPayload,

@@ -97,7 +97,7 @@ export const ABOUT_DATA = {
     eyebrow: 'OUR STORY',
     title: 'Bringing authentic Indian Makhana to discerning international tables',
     paragraphs: [
-      'Rivia Global was founded with a straightforward purpose: to represent Indian Makhana in international markets with honesty, clean grading, and dependable communication.',
+      'Rivia Global began with a straightforward purpose: to represent Indian Makhana in international markets with honesty, clean grading, and dependable communication.',
       'Across global retail and food manufacturing, demand for plant based, popped lotus seed snacks continues to expand. Yet international buyers often face fragmented sourcing and inconsistent grading. Rivia Global bridges that gap directly from Bihar.',
     ],
   },
@@ -169,7 +169,7 @@ export const QUALITY_DATA = {
   },
   intro: {
     title: 'Quality built into selection and packing',
-    body: 'Popped Makhana absorbs ambient humidity easily if mishandled. Our process concentrates on careful sourcing, visual and sieve sorting, hygienic handling, moisture vigilance, and protective packaging without making unverified claims.',
+    body: 'Popped Makhana absorbs ambient humidity easily if mishandled. Our process concentrates on careful sourcing, visual and sieve sorting, hygienic handling, moisture vigilance, and protective packaging with disciplined attention to clean selection and transit readiness.',
     image: '/images/quality-inspection.jpg',
     imageAlt: 'Quality inspection of natural white Makhana kernels on stainless table',
   },

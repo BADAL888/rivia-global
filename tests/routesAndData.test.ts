@@ -18,8 +18,9 @@ beforeEach(() => {
   document.body.appendChild(container);
   root = createRoot(container);
 
-  // Polyfill window.scrollTo for jsdom
+  // Polyfill window.scrollTo and canvas getContext cleanly for jsdom
   window.scrollTo = () => {};
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => null);
 });
 
 afterEach(async () => {
@@ -28,6 +29,7 @@ afterEach(async () => {
   });
   container.remove();
   document.body.style.overflow = '';
+  vi.restoreAllMocks();
 });
 
 function renderAt(route: string): void {
@@ -83,7 +85,7 @@ describe('routes and UI interactions', () => {
     expect(selectInvalid?.value).toBe('');
   });
 
-  it('opens and closes header drawer cleanly with body scroll lock cleanup on Escape', () => {
+  it('opens and closes header drawer cleanly with body scroll lock cleanup on Escape and route change', () => {
     renderAt('/');
     const toggleBtn = container.querySelector<HTMLButtonElement>(
       'button[aria-controls="site-nav-drawer"]'
@@ -102,9 +104,22 @@ describe('routes and UI interactions', () => {
     });
     expect(container.querySelector('#site-nav-drawer')).toBeNull();
     expect(document.body.style.overflow).toBe('');
+
+    // Re-open and navigate via drawer link
+    act(() => {
+      toggleBtn!.click();
+    });
+    const aboutLink = container.querySelector<HTMLAnchorElement>('#site-nav-drawer a[href="/about"]');
+    expect(aboutLink).not.toBeNull();
+    act(() => {
+      aboutLink!.click();
+    });
+    expect(container.querySelector('#site-nav-drawer')).toBeNull();
+    expect(document.body.style.overflow).toBe('');
+    expect(container.textContent).toContain('Grounded in Bihar heritage');
   });
 
-  it('switches active quality stage when clicking protocol tabs', () => {
+  it('switches active quality stage when clicking protocol tabs or using arrow keys', () => {
     renderAt('/quality');
     const tabs = container.querySelectorAll<HTMLButtonElement>('[role="tab"]');
     expect(tabs.length).toBe(6);
@@ -112,15 +127,28 @@ describe('routes and UI interactions', () => {
       tabs[2]!.click();
     });
     expect(container.textContent).toContain('STAGE 03 OF 06');
+
+    act(() => {
+      tabs[2]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    });
+    expect(container.textContent).toContain('STAGE 04 OF 06');
   });
 
-  it('shows inline client validation errors on empty Contact form submit and handles API response', async () => {
-    const fetchMock = vi.fn().mockResolvedValue(
-      new Response(
-        JSON.stringify({ ok: true, message: 'Thank you. Enquiry logged.' }),
-        { status: 200, headers: { 'Content-Type': 'application/json' } }
+  it('shows inline client validation errors and handles 200 and 503 API responses', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({ ok: true, message: 'Thank you. Enquiry logged.' }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } }
+        )
       )
-    );
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({ ok: false, message: 'Email delivery is not configured yet.' }),
+          { status: 503, headers: { 'Content-Type': 'application/json' } }
+        )
+      );
     vi.stubGlobal('fetch', fetchMock);
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2026-12-24T12:00:00Z'));
@@ -129,7 +157,6 @@ describe('routes and UI interactions', () => {
     const form = container.querySelector<HTMLFormElement>('form');
     expect(form).not.toBeNull();
 
-    // Advance past anti-spam 1200ms threshold
     vi.advanceTimersByTime(2000);
 
     // Empty submit triggers inline validation without calling fetch
@@ -139,7 +166,6 @@ describe('routes and UI interactions', () => {
     expect(fetchMock).not.toHaveBeenCalled();
     expect(container.textContent).toContain('Full name is required.');
 
-    // Populate fields via native setter so React controlled inputs update
     const setInputValue = (selector: string, val: string) => {
       const el = container.querySelector<HTMLInputElement | HTMLTextAreaElement>(selector)!;
       const proto =
@@ -152,7 +178,7 @@ describe('routes and UI interactions', () => {
       el.dispatchEvent(new Event('change', { bubbles: true }));
     };
 
-    act(() => {
+    const fillValidForm = () => {
       setInputValue('#fullName', 'Rohan Kapoor');
       setInputValue('#companyName', 'Kapoor Wholefoods');
       setInputValue('#businessEmail', 'rohan@kapoorfoods.example');
@@ -162,8 +188,9 @@ describe('routes and UI interactions', () => {
       setInputValue('#requiredQuantity', 'Initial trial order enquiry');
       setInputValue('#packagingRequirements', 'Bulk moisture barrier cartons');
       setInputValue('#additionalMessage', 'Please share 8 Suta lot availability.');
-    });
+    };
 
+    act(fillValidForm);
     await act(async () => {
       form!.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
     });
@@ -172,13 +199,28 @@ describe('routes and UI interactions', () => {
     expect(container.textContent).toContain('Enquiry Submitted');
     expect(container.textContent).toContain('Thank you. Enquiry logged.');
 
+    vi.advanceTimersByTime(2000);
+    act(fillValidForm);
+    await act(async () => {
+      form!.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(container.textContent).toContain('Email delivery is not configured yet.');
+
     vi.useRealTimers();
     vi.unstubAllGlobals();
   });
 });
 
 describe('data integrity, non-fabrication, and static assets', () => {
-  it('contains zero banned unverified certification or fabricated claim phrases in centralized data', () => {
+  it('contains zero banned unverified certification or fabricated claim phrases across data, pages, and index.html', () => {
+    const pagesDir = path.resolve(process.cwd(), 'src/pages');
+    const pageSources = fs
+      .readdirSync(pagesDir)
+      .map((f) => fs.readFileSync(path.resolve(pagesDir, f), 'utf8'))
+      .join('\n');
+    const indexHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8');
+
     const serialized = JSON.stringify({
       SITE_CONFIG,
       GENERAL_PRODUCT_INFO,
@@ -190,16 +232,19 @@ describe('data integrity, non-fabrication, and static assets', () => {
       MARKETS_DATA,
       CONTACT_DATA,
       PRIVACY_DATA,
-    });
+    }) + '\n' + pageSources + '\n' + indexHtml;
 
     const bannedPatterns = [
       /\bFSSAI\b/i,
       /\bISO\s*\d*/i,
       /\bHACCP\b/i,
       /\bUSDA\s+Organic\b/i,
+      /\bOrganic\b/i,
       /\bMOQ\b/i,
       /\bguaranteed supply\b/i,
       /\byears of experience\b/i,
+      /\bfounded\b/i,
+      /\bsince\s+\d{4}\b/i,
     ];
 
     for (const pattern of bannedPatterns) {
@@ -222,6 +267,9 @@ describe('data integrity, non-fabrication, and static assets', () => {
       HOME_DATA.heritageStory.image,
       HOME_DATA.qualityPreview.image,
       HOME_DATA.exportPreview.image,
+      ABOUT_DATA.legacy.image,
+      QUALITY_DATA.intro.image,
+      MARKETS_DATA.intro.image,
       ...MAKHANA_GRADES.map((g) => g.image),
     ];
 

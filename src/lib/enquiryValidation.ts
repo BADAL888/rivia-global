@@ -45,11 +45,24 @@ const MAX_LENGTHS: Record<keyof EnquiryPayload, number> = {
   additionalMessage: 3000,
 };
 
-function cleanString(value: unknown): string {
+function cleanSingleLine(value: unknown): string {
   if (typeof value !== 'string') {
     return '';
   }
-  return value.trim().replace(/\r\n/g, '\n');
+  return value
+    .replace(/[\u0000-\u001F\u007F]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function cleanMultiline(value: unknown): string {
+  if (typeof value !== 'string') {
+    return '';
+  }
+  return value
+    .replace(/\r\n/g, '\n')
+    .replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, '')
+    .trim();
 }
 
 function isGradeCode(value: string): value is ProductGradeCode {
@@ -67,7 +80,7 @@ export function validateEnquiry(input: unknown): ValidationResult {
 
   const raw = input as EnquiryInput;
 
-  const honeypot = cleanString(raw.website);
+  const honeypot = cleanSingleLine(raw.website);
   if (honeypot.length > 0) {
     return {
       ok: false,
@@ -78,16 +91,16 @@ export function validateEnquiry(input: unknown): ValidationResult {
 
   const errors: ValidationErrorMap = {};
 
-  const fullName = cleanString(raw.fullName);
-  const companyName = cleanString(raw.companyName);
-  const businessEmail = cleanString(raw.businessEmail);
-  const phoneWhatsapp = cleanString(raw.phoneWhatsapp);
-  const country = cleanString(raw.country);
-  const destinationPort = cleanString(raw.destinationPort);
-  const preferredGradeRaw = cleanString(raw.preferredGrade).toLowerCase();
-  const requiredQuantity = cleanString(raw.requiredQuantity);
-  const packagingRequirements = cleanString(raw.packagingRequirements);
-  const additionalMessage = cleanString(raw.additionalMessage);
+  const fullName = cleanSingleLine(raw.fullName);
+  const companyName = cleanSingleLine(raw.companyName);
+  const businessEmail = cleanSingleLine(raw.businessEmail);
+  const phoneWhatsapp = cleanSingleLine(raw.phoneWhatsapp);
+  const country = cleanSingleLine(raw.country);
+  const destinationPort = cleanSingleLine(raw.destinationPort);
+  const preferredGradeRaw = cleanSingleLine(raw.preferredGrade).toLowerCase();
+  const requiredQuantity = cleanSingleLine(raw.requiredQuantity);
+  const packagingRequirements = cleanSingleLine(raw.packagingRequirements);
+  const additionalMessage = cleanMultiline(raw.additionalMessage);
 
   if (!fullName) {
     errors.fullName = 'Full name is required.';

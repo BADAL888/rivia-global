@@ -4,6 +4,8 @@ export interface PageSeoMeta {
   title: string;
   description: string;
   path: string;
+  noindex?: boolean;
+  image?: string;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
@@ -47,7 +49,7 @@ export function buildOrganizationJsonLd(): Record<string, unknown> {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: SITE_CONFIG.brandName,
-    url: SITE_CONFIG.siteUrl,
+    url: `${SITE_CONFIG.siteUrl}/`,
     email: SITE_CONFIG.email,
     slogan: SITE_CONFIG.tagline,
     address: {
@@ -64,10 +66,12 @@ export function applyPageSeo(meta: PageSeoMeta): void {
   }
 
   const normalizedPath = meta.path.startsWith('/') ? meta.path : `/${meta.path}`;
-  const canonicalUrl = `${SITE_CONFIG.siteUrl}${normalizedPath === '/' ? '' : normalizedPath}`;
+  const canonicalUrl = `${SITE_CONFIG.siteUrl}${normalizedPath === '/' ? '/' : normalizedPath}`;
+  const ogImageUrl = meta.image ?? `${SITE_CONFIG.siteUrl}/images/hero-lotus.jpg`;
 
   document.title = meta.title;
   upsertMeta('name', 'description', meta.description);
+  upsertMeta('name', 'robots', meta.noindex ? 'noindex, nofollow' : 'index, follow');
   upsertCanonical(canonicalUrl);
 
   upsertMeta('property', 'og:type', 'website');
@@ -75,6 +79,11 @@ export function applyPageSeo(meta: PageSeoMeta): void {
   upsertMeta('property', 'og:description', meta.description);
   upsertMeta('property', 'og:url', canonicalUrl);
   upsertMeta('property', 'og:site_name', SITE_CONFIG.brandName);
+  upsertMeta('property', 'og:image', ogImageUrl);
+  upsertMeta('name', 'twitter:card', 'summary_large_image');
+  upsertMeta('name', 'twitter:title', meta.title);
+  upsertMeta('name', 'twitter:description', meta.description);
+  upsertMeta('name', 'twitter:image', ogImageUrl);
 
   upsertJsonLd(meta.jsonLd ?? buildOrganizationJsonLd());
 }

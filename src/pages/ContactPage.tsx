@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   AlertCircle,
   CheckCircle2,
@@ -94,6 +94,9 @@ export function ContactPage() {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (status === 'submitting') {
+      return;
+    }
     setServerMessage('');
 
     const payload = {
@@ -160,7 +163,7 @@ export function ContactPage() {
   };
 
   const inputBaseClass =
-    'mt-2 w-full rounded-sm border bg-white px-3.5 py-2.5 text-sm text-charcoal transition-colors duration-300 placeholder:text-charcoal/45 focus:border-forest focus:outline-none';
+    'mt-2 w-full rounded-sm border bg-white px-3.5 py-2.5 text-sm text-charcoal transition-colors duration-300 placeholder:text-charcoal/45 focus:border-forest';
 
   return (
     <div ref={pageRef}>
@@ -305,6 +308,7 @@ export function ContactPage() {
                     type="text"
                     required
                     aria-invalid={Boolean(errors.fullName)}
+                    aria-describedby={errors.fullName ? 'fullName-error' : undefined}
                     value={form.fullName}
                     onChange={(e) => updateField('fullName', e.target.value)}
                     placeholder="Your full name"
@@ -313,7 +317,7 @@ export function ContactPage() {
                     }`}
                   />
                   {errors.fullName && (
-                    <p className="mt-1.5 text-xs font-medium text-charcoal">{errors.fullName}</p>
+                    <p id="fullName-error" className="mt-1.5 text-xs font-medium text-charcoal">{errors.fullName}</p>
                   )}
                 </div>
 
@@ -327,6 +331,7 @@ export function ContactPage() {
                     type="text"
                     required
                     aria-invalid={Boolean(errors.companyName)}
+                    aria-describedby={errors.companyName ? 'companyName-error' : undefined}
                     value={form.companyName}
                     onChange={(e) => updateField('companyName', e.target.value)}
                     placeholder="Registered business name"
@@ -335,7 +340,7 @@ export function ContactPage() {
                     }`}
                   />
                   {errors.companyName && (
-                    <p className="mt-1.5 text-xs font-medium text-charcoal">{errors.companyName}</p>
+                    <p id="companyName-error" className="mt-1.5 text-xs font-medium text-charcoal">{errors.companyName}</p>
                   )}
                 </div>
 
@@ -349,6 +354,7 @@ export function ContactPage() {
                     type="email"
                     required
                     aria-invalid={Boolean(errors.businessEmail)}
+                    aria-describedby={errors.businessEmail ? 'businessEmail-error' : undefined}
                     value={form.businessEmail}
                     onChange={(e) => updateField('businessEmail', e.target.value)}
                     placeholder="procurement@company.com"
@@ -357,7 +363,7 @@ export function ContactPage() {
                     }`}
                   />
                   {errors.businessEmail && (
-                    <p className="mt-1.5 text-xs font-medium text-charcoal">{errors.businessEmail}</p>
+                    <p id="businessEmail-error" className="mt-1.5 text-xs font-medium text-charcoal">{errors.businessEmail}</p>
                   )}
                 </div>
 
@@ -371,6 +377,7 @@ export function ContactPage() {
                     type="tel"
                     required
                     aria-invalid={Boolean(errors.phoneWhatsapp)}
+                    aria-describedby={errors.phoneWhatsapp ? 'phoneWhatsapp-error' : undefined}
                     value={form.phoneWhatsapp}
                     onChange={(e) => updateField('phoneWhatsapp', e.target.value)}
                     placeholder="+44 20 7946 0192"
@@ -379,7 +386,7 @@ export function ContactPage() {
                     }`}
                   />
                   {errors.phoneWhatsapp && (
-                    <p className="mt-1.5 text-xs font-medium text-charcoal">{errors.phoneWhatsapp}</p>
+                    <p id="phoneWhatsapp-error" className="mt-1.5 text-xs font-medium text-charcoal">{errors.phoneWhatsapp}</p>
                   )}
                 </div>
 
@@ -393,6 +400,7 @@ export function ContactPage() {
                     type="text"
                     required
                     aria-invalid={Boolean(errors.country)}
+                    aria-describedby={errors.country ? 'country-error' : undefined}
                     value={form.country}
                     onChange={(e) => updateField('country', e.target.value)}
                     placeholder="Importing country"
@@ -401,7 +409,7 @@ export function ContactPage() {
                     }`}
                   />
                   {errors.country && (
-                    <p className="mt-1.5 text-xs font-medium text-charcoal">{errors.country}</p>
+                    <p id="country-error" className="mt-1.5 text-xs font-medium text-charcoal">{errors.country}</p>
                   )}
                 </div>
 
@@ -417,6 +425,7 @@ export function ContactPage() {
                     name="destinationPort"
                     type="text"
                     aria-invalid={Boolean(errors.destinationPort)}
+                    aria-describedby={errors.destinationPort ? 'destinationPort-error' : undefined}
                     value={form.destinationPort}
                     onChange={(e) => updateField('destinationPort', e.target.value)}
                     placeholder="Sea or air port of arrival"
@@ -425,7 +434,7 @@ export function ContactPage() {
                     }`}
                   />
                   {errors.destinationPort && (
-                    <p className="mt-1.5 text-xs font-medium text-charcoal">
+                    <p id="destinationPort-error" className="mt-1.5 text-xs font-medium text-charcoal">
                       {errors.destinationPort}
                     </p>
                   )}
@@ -443,6 +452,7 @@ export function ContactPage() {
                     name="preferredGrade"
                     required
                     aria-invalid={Boolean(errors.preferredGrade)}
+                    aria-describedby={errors.preferredGrade ? 'preferredGrade-error' : undefined}
                     value={form.preferredGrade}
                     onChange={(e) => updateField('preferredGrade', e.target.value)}
                     className={`${inputBaseClass} ${
@@ -457,7 +467,7 @@ export function ContactPage() {
                     ))}
                   </select>
                   {errors.preferredGrade && (
-                    <p className="mt-1.5 text-xs font-medium text-charcoal">
+                    <p id="preferredGrade-error" className="mt-1.5 text-xs font-medium text-charcoal">
                       {errors.preferredGrade}
                     </p>
                   )}
@@ -476,6 +486,7 @@ export function ContactPage() {
                     type="text"
                     required
                     aria-invalid={Boolean(errors.requiredQuantity)}
+                    aria-describedby={errors.requiredQuantity ? 'requiredQuantity-error' : undefined}
                     value={form.requiredQuantity}
                     onChange={(e) => updateField('requiredQuantity', e.target.value)}
                     placeholder="Estimated volume or sample request"
@@ -484,7 +495,7 @@ export function ContactPage() {
                     }`}
                   />
                   {errors.requiredQuantity && (
-                    <p className="mt-1.5 text-xs font-medium text-charcoal">
+                    <p id="requiredQuantity-error" className="mt-1.5 text-xs font-medium text-charcoal">
                       {errors.requiredQuantity}
                     </p>
                   )}
@@ -504,6 +515,9 @@ export function ContactPage() {
                   type="text"
                   required
                   aria-invalid={Boolean(errors.packagingRequirements)}
+                  aria-describedby={
+                    errors.packagingRequirements ? 'packagingRequirements-error' : undefined
+                  }
                   value={form.packagingRequirements}
                   onChange={(e) => updateField('packagingRequirements', e.target.value)}
                   placeholder="Bulk master cartons, inner liner weight, or custom packing enquiry"
@@ -512,7 +526,7 @@ export function ContactPage() {
                   }`}
                 />
                 {errors.packagingRequirements && (
-                  <p className="mt-1.5 text-xs font-medium text-charcoal">
+                  <p id="packagingRequirements-error" className="mt-1.5 text-xs font-medium text-charcoal">
                     {errors.packagingRequirements}
                   </p>
                 )}
@@ -531,6 +545,7 @@ export function ContactPage() {
                   rows={4}
                   required
                   aria-invalid={Boolean(errors.additionalMessage)}
+                  aria-describedby={errors.additionalMessage ? 'additionalMessage-error' : undefined}
                   value={form.additionalMessage}
                   onChange={(e) => updateField('additionalMessage', e.target.value)}
                   placeholder="Share target delivery timeline, documentation needs, or questions"
@@ -539,7 +554,7 @@ export function ContactPage() {
                   }`}
                 />
                 {errors.additionalMessage && (
-                  <p className="mt-1.5 text-xs font-medium text-charcoal">
+                  <p id="additionalMessage-error" className="mt-1.5 text-xs font-medium text-charcoal">
                     {errors.additionalMessage}
                   </p>
                 )}
@@ -547,7 +562,14 @@ export function ContactPage() {
 
               <div className="flex flex-col gap-4 border-t border-charcoal/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-xs text-charcoal/75">
-                  By submitting this form, you agree to our handling of business enquiry details as described in our Privacy Policy.
+                  By submitting this form, you agree to our handling of business enquiry details as described in our{' '}
+                  <Link
+                    to="/privacy"
+                    className="font-medium text-forest underline underline-offset-4 hover:text-charcoal"
+                  >
+                    Privacy Policy
+                  </Link>
+                  .
                 </p>
                 <button
                   type="submit"

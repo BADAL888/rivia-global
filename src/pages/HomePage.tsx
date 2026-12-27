@@ -35,22 +35,21 @@ export function HomePage() {
           className="absolute inset-0 h-full w-full"
         />
 
-        {/* Subtle warm ivory readability veil on mobile/tablet; transparent over left ivory zone on desktop */}
+        {/* Subtle warm ivory readability veil on mobile/tablet; flat left backdrop at lg (1024px-1279px) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-ivory/85 sm:bg-ivory/75 lg:hidden"
         />
 
         <div className="relative z-10 mx-auto flex min-h-[560px] max-w-7xl items-center px-4 py-16 sm:px-8 lg:min-h-[680px] lg:py-24">
-          <div className="max-w-[540px] lg:max-w-[560px]">
+          <div className="max-w-[540px] lg:max-w-[500px] lg:bg-ivory/85 lg:p-6 xl:max-w-[560px] xl:bg-transparent xl:p-0">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-forest">
               {SITE_CONFIG.brandName} · {SITE_CONFIG.origin}
             </p>
             <h1 className="mt-4 font-serif text-5xl font-semibold tracking-tight text-forest sm:text-6xl lg:text-7xl">
-              {headlineLines.map((line, index) => (
+              {headlineLines.map((line) => (
                 <span key={line} className="block">
                   {line}
-                  {index < headlineLines.length - 1 ? '' : ''}
                 </span>
               ))}
             </h1>
@@ -109,7 +108,7 @@ export function HomePage() {
                 EXPORT GRADES
               </p>
               <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-forest sm:text-4xl lg:text-5xl">
-                Three calibrated Suta selections
+                Three graded Suta selections
               </h2>
             </div>
             <Link

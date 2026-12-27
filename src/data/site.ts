@@ -8,6 +8,7 @@ export interface SocialLink {
   label: string;
   platform: 'instagram' | 'facebook' | 'linkedin';
   url: string;
+  enabled: boolean;
 }
 
 export const SITE_CONFIG = {
@@ -24,21 +25,25 @@ export const SITE_CONFIG = {
     url: 'https://wa.me/',
     note: 'Direct WhatsApp export desk number configurable prior to launch.',
   },
+  socialNote: 'Official social media channels configurable prior to launch.',
   socialLinks: [
     {
       label: 'Instagram',
       platform: 'instagram',
       url: 'https://www.instagram.com/riviaglobal',
+      enabled: false,
     },
     {
       label: 'Facebook',
       platform: 'facebook',
       url: 'https://www.facebook.com/riviaglobal',
+      enabled: false,
     },
     {
       label: 'LinkedIn',
       platform: 'linkedin',
       url: 'https://www.linkedin.com/company/riviaglobal',
+      enabled: false,
     },
   ] satisfies SocialLink[],
   privateLabeling: {

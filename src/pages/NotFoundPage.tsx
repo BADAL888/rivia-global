@@ -10,6 +10,7 @@ export function NotFoundPage() {
       title: `Page Not Found | ${SITE_CONFIG.brandName}`,
       description: 'The requested Rivia Global page could not be found.',
       path: '/404',
+      noindex: true,
     });
   }, []);
 

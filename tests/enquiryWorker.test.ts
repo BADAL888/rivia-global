@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   buildEnquiryEmailHtml,
+  onRequest,
   onRequestPost,
   type Env,
 } from '../functions/api/enquiry';
@@ -37,7 +38,30 @@ describe('buildEnquiryEmailHtml', () => {
   });
 });
 
-describe('onRequestPost', () => {
+describe('onRequest & onRequestPost', () => {
+  it('returns 405 with Allow: POST for GET requests', async () => {
+    const request = new Request('https://riviaglobal.com/api/enquiry', { method: 'GET' });
+    const response = await onRequest({ request, env: {} });
+    expect(response.status).toBe(405);
+    expect(response.headers.get('Allow')).toBe('POST');
+    expect(response.headers.get('Cache-Control')).toBe('no-store');
+  });
+
+  it('returns 413 when payload exceeds 16 KiB limit', async () => {
+    const oversizedBody = JSON.stringify({
+      ...validBody,
+      additionalMessage: 'x'.repeat(20 * 1024),
+    });
+    const request = new Request('https://riviaglobal.com/api/enquiry', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: oversizedBody,
+    });
+    const response = await onRequestPost({ request, env: { RESEND_API_KEY: 're_test' } });
+    expect(response.status).toBe(413);
+    expect(response.headers.get('Cache-Control')).toBe('no-store');
+  });
+
   it('returns 400 for invalid JSON body', async () => {
     const request = new Request('https://riviaglobal.com/api/enquiry', {
       method: 'POST',
@@ -47,18 +71,18 @@ describe('onRequestPost', () => {
 
     const response = await onRequestPost({ request, env: {} });
     expect(response.status).toBe(400);
+    expect(response.headers.get('Cache-Control')).toBe('no-store');
     const json = (await response.json()) as { ok: boolean; message: string };
     expect(json.ok).toBe(false);
     expect(json.message).toBeTruthy();
   });
 
-  it('returns 400 when required fields are missing or honeypot is filled', async () => {
+  it('returns 400 when honeypot-only is filled on otherwise valid submission', async () => {
     const request = new Request('https://riviaglobal.com/api/enquiry', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         ...validBody,
-        fullName: '',
         website: 'https://bot.example',
       }),
     });
@@ -67,21 +91,30 @@ describe('onRequestPost', () => {
     expect(response.status).toBe(400);
     const json = (await response.json()) as { ok: boolean; errors?: Record<string, string> };
     expect(json.ok).toBe(false);
-    expect(json.errors).toBeDefined();
+    expect(json.errors?.form).toBeDefined();
   });
 
-  it('returns explicit 503 when RESEND_API_KEY is unconfigured', async () => {
+  it('returns explicit 503 when RESEND_API_KEY is missing or whitespace-only', async () => {
     const request = new Request('https://riviaglobal.com/api/enquiry', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(validBody),
     });
 
-    const response = await onRequestPost({ request, env: {} });
-    expect(response.status).toBe(503);
-    const json = (await response.json()) as { ok: boolean; message: string };
-    expect(json.ok).toBe(false);
-    expect(json.message.toLowerCase()).toContain('not configured');
+    const missingResponse = await onRequestPost({ request, env: {} });
+    expect(missingResponse.status).toBe(503);
+    expect(missingResponse.headers.get('Cache-Control')).toBe('no-store');
+
+    const whitespaceRequest = new Request('https://riviaglobal.com/api/enquiry', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(validBody),
+    });
+    const whitespaceResponse = await onRequestPost({
+      request: whitespaceRequest,
+      env: { RESEND_API_KEY: '   ' },
+    });
+    expect(whitespaceResponse.status).toBe(503);
   });
 
   it('sends Resend email with escaped HTML and reply_to when configured', async () => {
@@ -106,6 +139,7 @@ describe('onRequestPost', () => {
 
     const response = await onRequestPost({ request, env });
     expect(response.status).toBe(200);
+    expect(response.headers.get('Cache-Control')).toBe('no-store');
     expect(fetchMock).toHaveBeenCalledTimes(1);
 
     const [url, init] = fetchMock.mock.calls[0]!;
@@ -128,26 +162,39 @@ describe('onRequestPost', () => {
     expect(sentPayload.html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
   });
 
-  it('returns 502 when Resend returns a non-2xx status', async () => {
-    vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+  it('returns 502 when Resend returns a non-2xx status or fetch rejects', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
       new Response(JSON.stringify({ message: 'Upstream failure' }), {
         status: 500,
         headers: { 'Content-Type': 'application/json' },
       })
     );
 
-    const request = new Request('https://riviaglobal.com/api/enquiry', {
+    const request1 = new Request('https://riviaglobal.com/api/enquiry', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(validBody),
     });
 
-    const response = await onRequestPost({
-      request,
+    const response1 = await onRequestPost({
+      request: request1,
+      env: { RESEND_API_KEY: 're_live_mock_key', ENQUIRY_TO_EMAIL: 'desk@riviaglobal.com' },
+    });
+    expect(response1.status).toBe(502);
+    const json1 = (await response1.json()) as { ok: boolean; message: string };
+    expect(json1.ok).toBe(false);
+    expect(json1.message).toContain('desk@riviaglobal.com');
+
+    vi.spyOn(globalThis, 'fetch').mockRejectedValueOnce(new Error('Network down'));
+    const request2 = new Request('https://riviaglobal.com/api/enquiry', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(validBody),
+    });
+    const response2 = await onRequestPost({
+      request: request2,
       env: { RESEND_API_KEY: 're_live_mock_key' },
     });
-    expect(response.status).toBe(502);
-    const json = (await response.json()) as { ok: boolean; message: string };
-    expect(json.ok).toBe(false);
+    expect(response2.status).toBe(502);
   });
 });

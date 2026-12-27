@@ -2,10 +2,18 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import gsap from 'gsap';
 import { ArrowRight, Mail, MapPin } from 'lucide-react';
+import { BrandMark } from './BrandMark';
 import { SITE_CONFIG } from '../data/site';
 import { prefersReducedMotion } from '../lib/gsap';
 
-export function Header() {
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+interface HeaderProps {
+  onOpenChange?: (isOpen: boolean) => void;
+}
+
+export function Header({ onOpenChange }: HeaderProps) {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
 
@@ -16,13 +24,19 @@ export function Header() {
   const line2Ref = useRef<HTMLSpanElement | null>(null);
   const line3Ref = useRef<HTMLSpanElement | null>(null);
   const wasOpenRef = useRef(false);
+  const hasToggledRef = useRef(false);
 
   // Auto-close drawer on route change
   useEffect(() => {
     setIsOpen(false);
   }, [location.pathname, location.search]);
 
-  // Body scroll lock with guaranteed cleanup
+  // Notify parent layout of drawer state
+  useEffect(() => {
+    onOpenChange?.(isOpen);
+  }, [isOpen, onOpenChange]);
+
+  // Body scroll lock & background inertness with guaranteed cleanup
   useEffect(() => {
     if (!isOpen) {
       return;
@@ -30,12 +44,38 @@ export function Header() {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
+    const targets = [
+      document.getElementById('main-content'),
+      document.querySelector('footer'),
+    ].filter((el): el is HTMLElement => el !== null);
+
+    const previousInertStates = targets.map((el) => ({
+      el,
+      hadAttr: el.hasAttribute('inert'),
+      propValue: 'inert' in el ? (el as HTMLElement & { inert: boolean }).inert : false,
+    }));
+
+    targets.forEach((el) => {
+      el.setAttribute('inert', '');
+      if ('inert' in el) {
+        (el as HTMLElement & { inert: boolean }).inert = true;
+      }
+    });
+
     return () => {
       document.body.style.overflow = previousOverflow;
+      previousInertStates.forEach(({ el, hadAttr, propValue }) => {
+        if (!hadAttr) {
+          el.removeAttribute('inert');
+        }
+        if ('inert' in el) {
+          (el as HTMLElement & { inert: boolean }).inert = propValue;
+        }
+      });
     };
   }, [isOpen]);
 
-  // Escape key handler & focus management
+  // Escape key handler, Tab/Shift+Tab focus trap, & focus restoration
   useEffect(() => {
     if (isOpen) {
       wasOpenRef.current = true;
@@ -47,8 +87,43 @@ export function Header() {
         if (event.key === 'Escape') {
           event.preventDefault();
           setIsOpen(false);
+          return;
+        }
+
+        if (event.key === 'Tab') {
+          const drawer = drawerRef.current;
+          const toggleButton = toggleButtonRef.current;
+          const drawerFocusables = drawer
+            ? Array.from(drawer.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
+                (el) => !el.hasAttribute('disabled') && el.getAttribute('aria-hidden') !== 'true'
+              )
+            : [];
+
+          const focusables = [toggleButton, ...drawerFocusables].filter(
+            (el): el is HTMLElement => el !== null
+          );
+
+          if (focusables.length === 0) {
+            return;
+          }
+
+          event.preventDefault();
+          const active = document.activeElement as HTMLElement | null;
+          const currentIndex = active ? focusables.indexOf(active) : -1;
+
+          if (currentIndex === -1) {
+            const targetIndex = event.shiftKey ? focusables.length - 1 : 0;
+            focusables[targetIndex]?.focus();
+            return;
+          }
+
+          const nextIndex = event.shiftKey
+            ? (currentIndex - 1 + focusables.length) % focusables.length
+            : (currentIndex + 1) % focusables.length;
+          focusables[nextIndex]?.focus();
         }
       };
+
       window.addEventListener('keydown', handleKeyDown);
 
       return () => {
@@ -66,6 +141,13 @@ export function Header() {
 
   // GSAP 3-line hamburger morph & staggered drawer link entrance
   useEffect(() => {
+    if (!hasToggledRef.current) {
+      if (!isOpen) {
+        return;
+      }
+      hasToggledRef.current = true;
+    }
+
     const l1 = line1Ref.current;
     const l2 = line2Ref.current;
     const l3 = line3Ref.current;
@@ -79,9 +161,15 @@ export function Header() {
     const duration = reduced ? 0 : 0.32;
 
     if (isOpen) {
-      gsap.to(l1, { y: 7, rotation: 45, duration, ease: 'power3.out' });
-      gsap.to(l2, { scaleX: 0, opacity: 0, duration: reduced ? 0 : 0.2, ease: 'power2.out' });
-      gsap.to(l3, { y: -7, rotation: -45, duration, ease: 'power3.out' });
+      gsap.to(l1, { y: 7, rotation: 45, duration, ease: 'power3.out', overwrite: 'auto' });
+      gsap.to(l2, {
+        scaleX: 0,
+        opacity: 0,
+        duration: reduced ? 0 : 0.2,
+        ease: 'power2.out',
+        overwrite: 'auto',
+      });
+      gsap.to(l3, { y: -7, rotation: -45, duration, ease: 'power3.out', overwrite: 'auto' });
 
       if (drawer && !reduced) {
         const items = drawer.querySelectorAll<HTMLElement>('[data-drawer-item]');
@@ -94,15 +182,24 @@ export function Header() {
             duration: 0.42,
             stagger: 0.05,
             ease: 'power3.out',
+            overwrite: 'auto',
             clearProps: 'transform,opacity,visibility',
           }
         );
       }
     } else {
-      gsap.to(l1, { y: 0, rotation: 0, duration, ease: 'power3.out' });
-      gsap.to(l2, { scaleX: 1, opacity: 1, duration, ease: 'power2.out' });
-      gsap.to(l3, { y: 0, rotation: 0, duration, ease: 'power3.out' });
+      gsap.to(l1, { y: 0, rotation: 0, duration, ease: 'power3.out', overwrite: 'auto' });
+      gsap.to(l2, { scaleX: 1, opacity: 1, duration, ease: 'power2.out', overwrite: 'auto' });
+      gsap.to(l3, { y: 0, rotation: 0, duration, ease: 'power3.out', overwrite: 'auto' });
     }
+
+    return () => {
+      gsap.killTweensOf([l1, l2, l3]);
+      if (drawer) {
+        const items = drawer.querySelectorAll<HTMLElement>('[data-drawer-item]');
+        gsap.killTweensOf(items);
+      }
+    };
   }, [isOpen]);
 
   return (
@@ -114,37 +211,13 @@ export function Header() {
           aria-label="Rivia Global Home"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-md bg-forest text-ivory transition-transform duration-300 group-active:scale-98">
-            <svg
-              viewBox="0 0 36 36"
-              className="h-6 w-6"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M18 6C14 11.5 12.5 17 12.5 21.5C12.5 25.6421 14.9624 29 18 29C21.0376 29 23.5 25.6421 23.5 21.5C23.5 17 22 11.5 18 6Z"
-                stroke="#F4EFE5"
-                strokeWidth="1.6"
-              />
-              <path
-                d="M12.5 23C8.5 21.2 6.2 17.8 5.5 13.5C9.4 14.2 12.5 16.3 14.2 19.3"
-                stroke="#C4A779"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-              />
-              <path
-                d="M23.5 23C27.5 21.2 29.8 17.8 30.5 13.5C26.6 14.2 23.5 16.3 21.8 19.3"
-                stroke="#C4A779"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-              />
-              <circle cx="18" cy="21" r="2.2" fill="#C4A779" />
-            </svg>
+            <BrandMark />
           </span>
           <span className="flex flex-col">
             <span className="font-serif text-2xl font-semibold tracking-tight text-forest leading-none">
               {SITE_CONFIG.brandName}
             </span>
-            <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-charcoal/70 leading-none">
+            <span className="mt-1 font-mono text-xs uppercase tracking-[0.18em] text-charcoal/70 leading-none">
               Bihar, India
             </span>
           </span>
@@ -194,7 +267,7 @@ export function Header() {
           role="dialog"
           aria-modal="true"
           aria-label="Primary site navigation"
-          className="fixed inset-x-0 top-[73px] bottom-0 z-50 overflow-y-auto border-t border-gold/25 bg-forest text-white"
+          className="absolute inset-x-0 top-full z-50 h-[calc(100dvh-100%)] overflow-y-auto border-t border-gold/25 bg-forest text-white"
         >
           <div className="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-8 lg:grid-cols-[1.4fr_1fr] lg:py-16">
             <nav aria-label="Full navigation menu">

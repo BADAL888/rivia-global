@@ -46,8 +46,13 @@ const FRAGMENT_SHADER_SOURCE = `
     vec4 baseSample = texture2D(u_texture, clamp(baseUv, 0.0, 1.0));
 
     // Keep left warm-ivory typography region stationary and anchor bottom stems
-    float rightZone = smoothstep(0.46, 0.58, baseUv.x);
+    float rightZone = smoothstep(0.50, 0.62, baseUv.x);
     float heightMask = smoothstep(0.98, 0.25, baseUv.y);
+
+    // Exclude the small framed inset bud rectangle so its border remains rigid
+    float insetX = smoothstep(0.39, 0.41, baseUv.x) * (1.0 - smoothstep(0.55, 0.57, baseUv.x));
+    float insetY = smoothstep(0.66, 0.68, baseUv.y) * (1.0 - smoothstep(0.93, 0.95, baseUv.y));
+    float insetMask = 1.0 - (insetX * insetY);
 
     // Color-weighted botanical mask: isolate purple/magenta lotus petals & green foliage
     // while holding warm ivory paper and the terracotta square backdrop steady
@@ -60,7 +65,7 @@ const FRAGMENT_SHADER_SOURCE = `
     float terracottaMask = 1.0 - smoothstep(0.08, 0.22, max(0.0, (r - b)) * step(g, 0.42) * step(0.45, r));
 
     float botanicalMask = clamp(max(petalScore, foliageScore), 0.0, 1.0) * terracottaMask;
-    float swayStrength = rightZone * heightMask * botanicalMask;
+    float swayStrength = rightZone * heightMask * botanicalMask * insetMask;
 
     // Gentle multi-harmonic slow air breeze
     float waveA = sin(u_time * 0.95 + baseUv.y * 5.2 + baseUv.x * 3.1);
@@ -101,9 +106,14 @@ export function HeroBreezeVisual({ src, alt, className = '' }: HeroBreezeVisualP
       return;
     }
 
+    let disposed = false;
+    let rafId = 0;
+
     const mediaQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
     const handleMotionChange = () => {
       if (mediaQuery?.matches) {
+        disposed = true;
+        window.cancelAnimationFrame(rafId);
         setFallbackActive(true);
         setWebglReady(false);
       }
@@ -137,6 +147,8 @@ export function HeroBreezeVisual({ src, alt, className = '' }: HeroBreezeVisualP
     const vertexShader = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER_SOURCE);
     const fragmentShader = compileShader(gl, gl.FRAGMENT_SHADER, FRAGMENT_SHADER_SOURCE);
     if (!vertexShader || !fragmentShader) {
+      if (vertexShader) gl.deleteShader(vertexShader);
+      if (fragmentShader) gl.deleteShader(fragmentShader);
       setFallbackActive(true);
       return () => {
         mediaQuery?.removeEventListener?.('change', handleMotionChange);
@@ -145,6 +157,8 @@ export function HeroBreezeVisual({ src, alt, className = '' }: HeroBreezeVisualP
 
     const program = gl.createProgram();
     if (!program) {
+      gl.deleteShader(vertexShader);
+      gl.deleteShader(fragmentShader);
       setFallbackActive(true);
       return () => {
         mediaQuery?.removeEventListener?.('change', handleMotionChange);
@@ -186,8 +200,6 @@ export function HeroBreezeVisual({ src, alt, className = '' }: HeroBreezeVisualP
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
 
-    let disposed = false;
-    let rafId = 0;
     let imageLoaded = false;
     let imgWidth = 1280;
     let imgHeight = 720;

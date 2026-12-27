@@ -20,7 +20,27 @@ export function QualityPage() {
     });
   }, []);
 
+  const stageCount = QUALITY_DATA.stages.length;
   const activeStage = QUALITY_DATA.stages[activeStepIndex] ?? QUALITY_DATA.stages[0];
+
+  const handleTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let nextIndex: number | null = null;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+      nextIndex = (index + 1) % stageCount;
+    } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+      nextIndex = (index - 1 + stageCount) % stageCount;
+    } else if (event.key === 'Home') {
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = stageCount - 1;
+    }
+
+    if (nextIndex !== null) {
+      event.preventDefault();
+      setActiveStepIndex(nextIndex);
+      document.getElementById(`quality-tab-${QUALITY_DATA.stages[nextIndex]!.step}`)?.focus();
+    }
+  };
 
   return (
     <div ref={pageRef}>
@@ -78,10 +98,14 @@ export function QualityPage() {
                 return (
                   <button
                     key={stage.step}
+                    id={`quality-tab-${stage.step}`}
                     type="button"
                     role="tab"
+                    tabIndex={isSelected ? 0 : -1}
                     aria-selected={isSelected}
+                    aria-controls={`quality-panel-${stage.step}`}
                     onClick={() => setActiveStepIndex(index)}
+                    onKeyDown={(e) => handleTabKeyDown(e, index)}
                     className={`flex items-start gap-4 border p-4 text-left transition-colors duration-300 active:scale-98 ${
                       isSelected
                         ? 'border-forest bg-forest text-white'
@@ -104,8 +128,10 @@ export function QualityPage() {
             </div>
 
             <div
+              id={`quality-panel-${activeStage.step}`}
               role="tabpanel"
-              aria-label={activeStage.title}
+              tabIndex={0}
+              aria-labelledby={`quality-tab-${activeStage.step}`}
               className="border border-charcoal/15 bg-ivory p-8 sm:p-10"
             >
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-forest">
