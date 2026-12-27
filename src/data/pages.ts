@@ -63,7 +63,7 @@ export const HOME_DATA = {
       'From the quiet lotus wetlands of Bihar to global pantries, every kernel carries patience, family stewardship, and honest craft.',
     caption:
       'Guided by family agricultural roots and a respectful commitment to the communities who cultivate Euryale ferox.',
-    image: '/images/bihar-sourcing.png',
+    image: '/images/bihar-sourcing.jpg',
     imageAlt: 'Traditional lotus pond wetland landscape in Bihar, India at soft morning light',
   },
   qualityPreview: {
@@ -72,7 +72,7 @@ export const HOME_DATA = {
     body: 'Our handling process focuses on clean selection, low debris, sensory freshness, and protective moisture barrier packing tailored to long distance ocean or air transit.',
     ctaLabel: 'Explore Quality Protocol',
     ctaTo: '/quality',
-    image: '/images/quality-inspection.png',
+    image: '/images/quality-inspection.jpg',
     imageAlt: 'Hygienic quality sorting and inspection of white popped Makhana kernels',
   },
   exportPreview: {
@@ -81,7 +81,7 @@ export const HOME_DATA = {
     body: 'Whether you import bulk raw kernels for seasoning or source retail ready packs for distribution, we coordinate clearly from initial grade sampling through export paperwork.',
     ctaLabel: 'View Export Capabilities',
     ctaTo: '/markets',
-    image: '/images/export-packaging.png',
+    image: '/images/export-packaging.jpg',
     imageAlt: 'Clean bulk export cartons prepared for international Makhana trade',
   },
 } as const;
@@ -108,7 +108,7 @@ export const ABOUT_DATA = {
       'Our appreciation for agricultural integrity traces back to our grandfather, whose quiet respect for soil, seasonal patience, and fair dealing shaped how our family views trade.',
       'Rather than treating harvest produce as an anonymous commodity, that legacy guides us to honour both the growers who labour in wetland ponds and the international buyers who trust our word.',
     ],
-    image: '/images/bihar-sourcing.png',
+    image: '/images/bihar-sourcing.jpg',
     imageAlt: 'Calm Bihar lotus wetlands reflecting family agricultural heritage',
   },
   biharRoots: {
@@ -170,7 +170,7 @@ export const QUALITY_DATA = {
   intro: {
     title: 'Quality built into selection and packing',
     body: 'Popped Makhana absorbs ambient humidity easily if mishandled. Our process concentrates on careful sourcing, visual and sieve sorting, hygienic handling, moisture vigilance, and protective packaging without making unverified claims.',
-    image: '/images/quality-inspection.png',
+    image: '/images/quality-inspection.jpg',
     imageAlt: 'Quality inspection of natural white Makhana kernels on stainless table',
   },
   stages: [
@@ -229,7 +229,7 @@ export const MARKETS_DATA = {
   intro: {
     title: 'Serving diverse commercial buyers worldwide',
     body: 'Whether you manufacture flavoured snacks, distribute bulk dry foods, or curate retail private labels, Rivia Global structures supply discussions around your exact grade, packing format, and port requirements.',
-    image: '/images/export-packaging.png',
+    image: '/images/export-packaging.jpg',
     imageAlt: 'Export ready cartons stacked cleanly for international dispatch',
   },
   capabilities: [

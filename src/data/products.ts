@@ -64,7 +64,7 @@ export const MAKHANA_GRADES: readonly MakhanaGrade[] = [
     code: 'GRADE 01',
     name: '6 Suta Makhana',
     shortName: '6 Suta',
-    image: '/images/makhana-6-suta.png',
+    image: '/images/makhana-6-suta.jpg',
     alt: 'Natural white 6 Suta popped Indian Makhana kernels arranged on warm ivory stone',
     summary:
       'Consistent whole popped kernels suited to commercial snack seasoning lines, foodservice kitchens, and high volume retail assortments.',
@@ -88,7 +88,7 @@ export const MAKHANA_GRADES: readonly MakhanaGrade[] = [
     code: 'GRADE 02',
     name: '7 Suta Makhana',
     shortName: '7 Suta',
-    image: '/images/makhana-7-suta.png',
+    image: '/images/makhana-7-suta.jpg',
     alt: 'Plump rounded 7 Suta popped Makhana kernels in balanced studio lighting',
     summary:
       'Well rounded, visually prominent Makhana offering strong visual appeal for premium retail shelves and gourmet snack brands.',
@@ -112,7 +112,7 @@ export const MAKHANA_GRADES: readonly MakhanaGrade[] = [
     code: 'GRADE 03',
     name: '8 Suta Makhana',
     shortName: '8 Suta',
-    image: '/images/makhana-8-suta.png',
+    image: '/images/makhana-8-suta.jpg',
     alt: 'Large bold 8 Suta flagship popped Makhana kernels presented on neutral surface',
     summary:
       'Bold, standout Makhana selection curated for flagship gourmet lines, gifting assortments, and discerning specialty importers.',
