@@ -8,7 +8,7 @@ const validPayload = {
   phoneWhatsapp: '+44 20 7946 0192',
   country: 'United Kingdom',
   destinationPort: 'Felixstowe',
-  preferredGrade: '7-suta',
+  preferredGrade: '6-suta',
   requiredQuantity: 'Initial trial consignment inquiry',
   packagingRequirements: 'Bulk food grade master cartons',
   additionalMessage: 'Please share current harvest availability and sample dispatch process.',
@@ -22,7 +22,7 @@ describe('validateEnquiry', () => {
     expect(result.ok).toBe(true);
     if (result.ok) {
       expect(result.data.fullName).toBe('Aarav Mehta');
-      expect(result.data.preferredGrade).toBe('7-suta');
+      expect(result.data.preferredGrade).toBe('6-suta');
       expect(result.data.destinationPort).toBe('Felixstowe');
     }
   });
@@ -58,12 +58,12 @@ describe('validateEnquiry', () => {
     }
   });
 
-  it('rejects missing required fields and invalid email format', () => {
+  it('rejects missing required fields, removed grades, and invalid email format', () => {
     const result = validateEnquiry({
       ...validPayload,
       fullName: '   ',
       businessEmail: 'not-an-email',
-      preferredGrade: '9-suta',
+      preferredGrade: '7-suta',
       additionalMessage: '',
     });
 

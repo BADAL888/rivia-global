@@ -22,17 +22,17 @@ export function PrivacyPage() {
         subtitle={PRIVACY_DATA.hero.subtitle}
       />
 
-      <section className="bg-ivory py-16 lg:py-24">
+      <section className="bg-royal py-16 lg:py-24">
         <div className="mx-auto max-w-4xl space-y-8 px-4 sm:px-8">
           {PRIVACY_DATA.sections.map((section) => (
             <article
               key={section.heading}
-              className="border border-charcoal/15 bg-white p-6 sm:p-8"
+              className="border border-lavender/25 bg-navy p-6 sm:p-8"
             >
-              <h2 className="font-serif text-2xl font-semibold text-forest sm:text-3xl">
+              <h2 className="font-serif text-2xl font-semibold text-white sm:text-3xl">
                 {section.heading}
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-charcoal/90">
+              <p className="mt-3 text-base leading-relaxed text-white/85">
                 {section.body}
               </p>
             </article>

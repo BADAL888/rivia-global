@@ -68,7 +68,7 @@ export function ContactPage() {
     applyPageSeo({
       title: `Contact Us & Request a Quote | ${SITE_CONFIG.brandName}`,
       description:
-        'Contact Rivia Global for B2B Indian Makhana export quotations, 6 Suta, 7 Suta, and 8 Suta grade availability, and bulk packaging coordination.',
+        'Contact Rivia Global for B2B Indian Makhana export quotations, 5 Suta and 6 Suta grade availability, and bulk packaging coordination.',
       path: '/contact',
     });
   }, []);
@@ -163,7 +163,7 @@ export function ContactPage() {
   };
 
   const inputBaseClass =
-    'mt-2 w-full rounded-sm border bg-white px-3.5 py-2.5 text-sm text-charcoal transition-colors duration-300 placeholder:text-charcoal/45 focus:border-forest';
+    'mt-2 w-full rounded-sm border bg-indigo px-3.5 py-2.5 text-sm text-white transition-colors duration-300 placeholder:text-lavender/60 focus:border-lavender';
 
   return (
     <div ref={pageRef}>
@@ -173,31 +173,31 @@ export function ContactPage() {
         subtitle={CONTACT_DATA.hero.subtitle}
       />
 
-      <section className="bg-ivory py-16 lg:py-24">
+      <section className="bg-royal py-16 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
           {/* Direct Export Desk Panel */}
-          <aside data-reveal className="border border-charcoal/15 bg-forest p-8 text-white">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-gold">
+          <aside data-reveal className="bg-gradient-indigo border border-lavender/25 p-8 text-white">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-lavender">
               DIRECT EXPORT DESK
             </p>
             <h2 className="mt-3 font-serif text-3xl font-semibold text-white">
               {SITE_CONFIG.brandName}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-ivory/85">
+            <p className="mt-3 text-sm leading-relaxed text-white/85">
               {SITE_CONFIG.footerIntro}
             </p>
 
-            <dl className="mt-8 space-y-5 border-t border-white/15 pt-6 text-sm">
+            <dl className="mt-8 space-y-5 border-t border-lavender/20 pt-6 text-sm">
               <div className="flex items-start gap-3">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-lavender" aria-hidden="true" />
                 <div>
-                  <dt className="font-mono text-xs uppercase tracking-[0.14em] text-gold">
+                  <dt className="font-mono text-xs uppercase tracking-[0.14em] text-lavender">
                     Business Email
                   </dt>
                   <dd className="mt-1">
                     <a
                       href={`mailto:${SITE_CONFIG.email}`}
-                      className="text-white transition-colors duration-300 hover:text-gold"
+                      className="text-white transition-colors duration-300 hover:text-lavender"
                     >
                       {SITE_CONFIG.email}
                     </a>
@@ -206,26 +206,26 @@ export function ContactPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-lavender" aria-hidden="true" />
                 <div>
-                  <dt className="font-mono text-xs uppercase tracking-[0.14em] text-gold">
+                  <dt className="font-mono text-xs uppercase tracking-[0.14em] text-lavender">
                     Origin
                   </dt>
-                  <dd className="mt-1 text-ivory/90">{SITE_CONFIG.origin}</dd>
+                  <dd className="mt-1 text-white/90">{SITE_CONFIG.origin}</dd>
                 </div>
               </div>
 
               {SITE_CONFIG.whatsapp.enabled && (
                 <div className="flex items-start gap-3">
                   <MessageCircle
-                    className="mt-0.5 h-4 w-4 shrink-0 text-gold"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-lavender"
                     aria-hidden="true"
                   />
                   <div>
-                    <dt className="font-mono text-xs uppercase tracking-[0.14em] text-gold">
+                    <dt className="font-mono text-xs uppercase tracking-[0.14em] text-lavender">
                       {SITE_CONFIG.whatsapp.label}
                     </dt>
-                    <dd className="mt-1 text-ivory/80">
+                    <dd className="mt-1 text-white/85">
                       Available upon initial export enquiry
                     </dd>
                   </div>
@@ -233,25 +233,25 @@ export function ContactPage() {
               )}
             </dl>
 
-            <div className="mt-8 border border-white/15 bg-charcoal p-5">
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-gold">
+            <div className="mt-8 border border-lavender/25 bg-navy p-5">
+              <p className="font-mono text-xs uppercase tracking-[0.16em] text-lavender">
                 PRIVATE LABELLING
               </p>
-              <p className="mt-2 text-xs leading-relaxed text-ivory/85">
+              <p className="mt-2 text-xs leading-relaxed text-white/85">
                 {SITE_CONFIG.privateLabeling.note}
               </p>
             </div>
           </aside>
 
           {/* 10-Field B2B Enquiry Form */}
-          <div data-reveal className="border border-charcoal/15 bg-white p-6 sm:p-10">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-forest">
+          <div data-reveal className="border border-lavender/25 bg-navy p-6 text-white sm:p-10">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-lavender">
               BUYER QUOTATION FORM
             </p>
-            <h2 className="mt-2 font-serif text-3xl font-semibold text-forest">
+            <h2 className="mt-2 font-serif text-3xl font-semibold text-white">
               Submit your trade requirements
             </h2>
-            <p className="mt-2 text-sm text-charcoal/80">
+            <p className="mt-2 text-sm text-white/80">
               Complete the specification fields below so our team can respond accurately.
             </p>
 
@@ -259,12 +259,12 @@ export function ContactPage() {
               <div
                 role="status"
                 aria-live="polite"
-                className="mt-6 flex items-start gap-3 border border-forest bg-ivory p-4 text-sm text-forest"
+                className="mt-6 flex items-start gap-3 border border-lavender bg-indigo p-4 text-sm text-white"
               >
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-forest" aria-hidden="true" />
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-lavender" aria-hidden="true" />
                 <div>
-                  <p className="font-semibold">Enquiry Submitted</p>
-                  <p className="mt-1 text-charcoal">{serverMessage}</p>
+                  <p className="font-semibold text-white">Enquiry Submitted</p>
+                  <p className="mt-1 text-white/90">{serverMessage}</p>
                 </div>
               </div>
             )}
@@ -272,12 +272,12 @@ export function ContactPage() {
             {status === 'error' && serverMessage && (
               <div
                 role="alert"
-                className="mt-6 flex items-start gap-3 border border-charcoal bg-ivory p-4 text-sm text-charcoal"
+                className="mt-6 flex items-start gap-3 border border-lavender bg-indigo p-4 text-sm text-white"
               >
-                <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-charcoal" aria-hidden="true" />
+                <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-lavender" aria-hidden="true" />
                 <div>
-                  <p className="font-semibold text-charcoal">Submission Notice</p>
-                  <p className="mt-1">{serverMessage}</p>
+                  <p className="font-semibold text-white">Submission Notice</p>
+                  <p className="mt-1 text-white/90">{serverMessage}</p>
                 </div>
               </div>
             )}
@@ -299,7 +299,7 @@ export function ContactPage() {
 
               <div className="grid gap-6 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="fullName" className="block text-sm font-medium text-forest">
+                  <label htmlFor="fullName" className="block text-sm font-medium text-white">
                     Full Name <span aria-hidden="true">*</span>
                   </label>
                   <input
@@ -313,16 +313,16 @@ export function ContactPage() {
                     onChange={(e) => updateField('fullName', e.target.value)}
                     placeholder="Your full name"
                     className={`${inputBaseClass} ${
-                      errors.fullName ? 'border-charcoal' : 'border-charcoal/25'
+                      errors.fullName ? 'border-lavender' : 'border-lavender/30'
                     }`}
                   />
                   {errors.fullName && (
-                    <p id="fullName-error" className="mt-1.5 text-xs font-medium text-charcoal">{errors.fullName}</p>
+                    <p id="fullName-error" className="mt-1.5 text-xs font-medium text-lavender">{errors.fullName}</p>
                   )}
                 </div>
 
                 <div>
-                  <label htmlFor="companyName" className="block text-sm font-medium text-forest">
+                  <label htmlFor="companyName" className="block text-sm font-medium text-white">
                     Company Name <span aria-hidden="true">*</span>
                   </label>
                   <input
@@ -336,16 +336,16 @@ export function ContactPage() {
                     onChange={(e) => updateField('companyName', e.target.value)}
                     placeholder="Registered business name"
                     className={`${inputBaseClass} ${
-                      errors.companyName ? 'border-charcoal' : 'border-charcoal/25'
+                      errors.companyName ? 'border-lavender' : 'border-lavender/30'
                     }`}
                   />
                   {errors.companyName && (
-                    <p id="companyName-error" className="mt-1.5 text-xs font-medium text-charcoal">{errors.companyName}</p>
+                    <p id="companyName-error" className="mt-1.5 text-xs font-medium text-lavender">{errors.companyName}</p>
                   )}
                 </div>
 
                 <div>
-                  <label htmlFor="businessEmail" className="block text-sm font-medium text-forest">
+                  <label htmlFor="businessEmail" className="block text-sm font-medium text-white">
                     Business Email <span aria-hidden="true">*</span>
                   </label>
                   <input
@@ -359,16 +359,16 @@ export function ContactPage() {
                     onChange={(e) => updateField('businessEmail', e.target.value)}
                     placeholder="procurement@company.com"
                     className={`${inputBaseClass} ${
-                      errors.businessEmail ? 'border-charcoal' : 'border-charcoal/25'
+                      errors.businessEmail ? 'border-lavender' : 'border-lavender/30'
                     }`}
                   />
                   {errors.businessEmail && (
-                    <p id="businessEmail-error" className="mt-1.5 text-xs font-medium text-charcoal">{errors.businessEmail}</p>
+                    <p id="businessEmail-error" className="mt-1.5 text-xs font-medium text-lavender">{errors.businessEmail}</p>
                   )}
                 </div>
 
                 <div>
-                  <label htmlFor="phoneWhatsapp" className="block text-sm font-medium text-forest">
+                  <label htmlFor="phoneWhatsapp" className="block text-sm font-medium text-white">
                     Phone / WhatsApp <span aria-hidden="true">*</span>
                   </label>
                   <input
@@ -382,16 +382,16 @@ export function ContactPage() {
                     onChange={(e) => updateField('phoneWhatsapp', e.target.value)}
                     placeholder="+44 20 7946 0192"
                     className={`${inputBaseClass} ${
-                      errors.phoneWhatsapp ? 'border-charcoal' : 'border-charcoal/25'
+                      errors.phoneWhatsapp ? 'border-lavender' : 'border-lavender/30'
                     }`}
                   />
                   {errors.phoneWhatsapp && (
-                    <p id="phoneWhatsapp-error" className="mt-1.5 text-xs font-medium text-charcoal">{errors.phoneWhatsapp}</p>
+                    <p id="phoneWhatsapp-error" className="mt-1.5 text-xs font-medium text-lavender">{errors.phoneWhatsapp}</p>
                   )}
                 </div>
 
                 <div>
-                  <label htmlFor="country" className="block text-sm font-medium text-forest">
+                  <label htmlFor="country" className="block text-sm font-medium text-white">
                     Country <span aria-hidden="true">*</span>
                   </label>
                   <input
@@ -405,18 +405,18 @@ export function ContactPage() {
                     onChange={(e) => updateField('country', e.target.value)}
                     placeholder="Importing country"
                     className={`${inputBaseClass} ${
-                      errors.country ? 'border-charcoal' : 'border-charcoal/25'
+                      errors.country ? 'border-lavender' : 'border-lavender/30'
                     }`}
                   />
                   {errors.country && (
-                    <p id="country-error" className="mt-1.5 text-xs font-medium text-charcoal">{errors.country}</p>
+                    <p id="country-error" className="mt-1.5 text-xs font-medium text-lavender">{errors.country}</p>
                   )}
                 </div>
 
                 <div>
                   <label
                     htmlFor="destinationPort"
-                    className="block text-sm font-medium text-forest"
+                    className="block text-sm font-medium text-white"
                   >
                     Destination Port (optional)
                   </label>
@@ -430,11 +430,11 @@ export function ContactPage() {
                     onChange={(e) => updateField('destinationPort', e.target.value)}
                     placeholder="Sea or air port of arrival"
                     className={`${inputBaseClass} ${
-                      errors.destinationPort ? 'border-charcoal' : 'border-charcoal/25'
+                      errors.destinationPort ? 'border-lavender' : 'border-lavender/30'
                     }`}
                   />
                   {errors.destinationPort && (
-                    <p id="destinationPort-error" className="mt-1.5 text-xs font-medium text-charcoal">
+                    <p id="destinationPort-error" className="mt-1.5 text-xs font-medium text-lavender">
                       {errors.destinationPort}
                     </p>
                   )}
@@ -443,7 +443,7 @@ export function ContactPage() {
                 <div>
                   <label
                     htmlFor="preferredGrade"
-                    className="block text-sm font-medium text-forest"
+                    className="block text-sm font-medium text-white"
                   >
                     Preferred Product Grade <span aria-hidden="true">*</span>
                   </label>
@@ -456,7 +456,7 @@ export function ContactPage() {
                     value={form.preferredGrade}
                     onChange={(e) => updateField('preferredGrade', e.target.value)}
                     className={`${inputBaseClass} ${
-                      errors.preferredGrade ? 'border-charcoal' : 'border-charcoal/25'
+                      errors.preferredGrade ? 'border-lavender' : 'border-lavender/30'
                     }`}
                   >
                     <option value="">Select a Makhana grade</option>
@@ -467,7 +467,7 @@ export function ContactPage() {
                     ))}
                   </select>
                   {errors.preferredGrade && (
-                    <p id="preferredGrade-error" className="mt-1.5 text-xs font-medium text-charcoal">
+                    <p id="preferredGrade-error" className="mt-1.5 text-xs font-medium text-lavender">
                       {errors.preferredGrade}
                     </p>
                   )}
@@ -476,7 +476,7 @@ export function ContactPage() {
                 <div>
                   <label
                     htmlFor="requiredQuantity"
-                    className="block text-sm font-medium text-forest"
+                    className="block text-sm font-medium text-white"
                   >
                     Required Quantity <span aria-hidden="true">*</span>
                   </label>
@@ -491,11 +491,11 @@ export function ContactPage() {
                     onChange={(e) => updateField('requiredQuantity', e.target.value)}
                     placeholder="Estimated volume or sample request"
                     className={`${inputBaseClass} ${
-                      errors.requiredQuantity ? 'border-charcoal' : 'border-charcoal/25'
+                      errors.requiredQuantity ? 'border-lavender' : 'border-lavender/30'
                     }`}
                   />
                   {errors.requiredQuantity && (
-                    <p id="requiredQuantity-error" className="mt-1.5 text-xs font-medium text-charcoal">
+                    <p id="requiredQuantity-error" className="mt-1.5 text-xs font-medium text-lavender">
                       {errors.requiredQuantity}
                     </p>
                   )}
@@ -505,7 +505,7 @@ export function ContactPage() {
               <div>
                 <label
                   htmlFor="packagingRequirements"
-                  className="block text-sm font-medium text-forest"
+                  className="block text-sm font-medium text-white"
                 >
                   Packaging Requirements <span aria-hidden="true">*</span>
                 </label>
@@ -522,11 +522,11 @@ export function ContactPage() {
                   onChange={(e) => updateField('packagingRequirements', e.target.value)}
                   placeholder="Bulk master cartons, inner liner weight, or custom packing enquiry"
                   className={`${inputBaseClass} ${
-                    errors.packagingRequirements ? 'border-charcoal' : 'border-charcoal/25'
+                    errors.packagingRequirements ? 'border-lavender' : 'border-lavender/30'
                   }`}
                 />
                 {errors.packagingRequirements && (
-                  <p id="packagingRequirements-error" className="mt-1.5 text-xs font-medium text-charcoal">
+                  <p id="packagingRequirements-error" className="mt-1.5 text-xs font-medium text-lavender">
                     {errors.packagingRequirements}
                   </p>
                 )}
@@ -535,7 +535,7 @@ export function ContactPage() {
               <div>
                 <label
                   htmlFor="additionalMessage"
-                  className="block text-sm font-medium text-forest"
+                  className="block text-sm font-medium text-white"
                 >
                   Additional Message <span aria-hidden="true">*</span>
                 </label>
@@ -550,22 +550,22 @@ export function ContactPage() {
                   onChange={(e) => updateField('additionalMessage', e.target.value)}
                   placeholder="Share target delivery timeline, documentation needs, or questions"
                   className={`${inputBaseClass} ${
-                    errors.additionalMessage ? 'border-charcoal' : 'border-charcoal/25'
+                    errors.additionalMessage ? 'border-lavender' : 'border-lavender/30'
                   }`}
                 />
                 {errors.additionalMessage && (
-                  <p id="additionalMessage-error" className="mt-1.5 text-xs font-medium text-charcoal">
+                  <p id="additionalMessage-error" className="mt-1.5 text-xs font-medium text-lavender">
                     {errors.additionalMessage}
                   </p>
                 )}
               </div>
 
-              <div className="flex flex-col gap-4 border-t border-charcoal/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-xs text-charcoal/75">
+              <div className="flex flex-col gap-4 border-t border-lavender/20 pt-6 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-xs text-white/80">
                   By submitting this form, you agree to our handling of business enquiry details as described in our{' '}
                   <Link
                     to="/privacy"
-                    className="font-medium text-forest underline underline-offset-4 hover:text-charcoal"
+                    className="font-medium text-lavender underline underline-offset-4 hover:text-white"
                   >
                     Privacy Policy
                   </Link>
@@ -574,9 +574,9 @@ export function ContactPage() {
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-sm bg-forest px-3 py-2 text-sm font-semibold text-white transition-colors duration-300 hover:bg-charcoal active:scale-98 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-sm bg-violet px-3 py-2 text-sm font-semibold text-white transition-colors duration-300 hover:bg-lavender hover:text-navy active:scale-98 disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  <Send className="h-4 w-4 text-gold" aria-hidden="true" />
+                  <Send className="h-4 w-4" aria-hidden="true" />
                   <span>{status === 'submitting' ? 'Sending...' : 'SEND ENQUIRY'}</span>
                 </button>
               </div>

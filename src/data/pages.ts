@@ -41,7 +41,7 @@ export const HOME_DATA = {
         code: '02',
         title: 'Clear Suta Grading',
         description:
-          'Dedicated sorting across 6 Suta, 7 Suta, and 8 Suta profiles so buyers match kernel size cleanly to their product line.',
+          'Dedicated sorting across 5 Suta and 6 Suta profiles so buyers match kernel size cleanly to their product line.',
       },
       {
         code: '03',
@@ -184,7 +184,7 @@ export const QUALITY_DATA = {
     {
       step: '02',
       title: 'Processing & Hygienic Handling',
-      summary: 'Clean sorting across 6 Suta, 7 Suta, and 8 Suta profiles.',
+      summary: 'Clean sorting across 5 Suta and 6 Suta profiles.',
       detail:
         'Kernels are sieved and hand inspected in hygienic handling zones to separate dark husk fragments, broken bits, and foreign matter.',
     },
@@ -237,7 +237,7 @@ export const MARKETS_DATA = {
       code: '01',
       title: 'Bulk Supply Capabilities',
       description:
-        'Prepared shipments for importers, wholesalers, and snack processors across 6 Suta, 7 Suta, and 8 Suta grades, subject to harvest availability.',
+        'Prepared shipments for importers, wholesalers, and snack processors across 5 Suta and 6 Suta grades, subject to harvest availability.',
     },
     {
       code: '02',

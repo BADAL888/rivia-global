@@ -22,16 +22,16 @@ export function CtaBanner({
   secondaryTo = '/products',
 }: CtaBannerProps) {
   return (
-    <section className="border-t border-gold/25 bg-charcoal text-white">
+    <section className="bg-gradient-indigo border-t border-lavender/25 text-white">
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-16 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:py-24">
         <div className="max-w-2xl">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-gold">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-lavender">
             {eyebrow}
           </p>
           <h2 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl">
             {title}
           </h2>
-          <p className="mt-4 max-w-[680px] text-base leading-relaxed text-ivory/85">
+          <p className="mt-4 max-w-[680px] text-base leading-relaxed text-white/85">
             {description}
           </p>
         </div>
@@ -39,20 +39,20 @@ export function CtaBanner({
         <div className="flex flex-wrap items-center gap-4">
           <Link
             to={primaryTo}
-            className="inline-flex items-center gap-2 rounded-sm bg-gold px-3 py-2 text-sm font-semibold text-charcoal transition-colors duration-300 hover:bg-ivory active:scale-98"
+            className="inline-flex items-center gap-2 rounded-sm bg-violet px-3 py-2 text-sm font-semibold text-white transition-colors duration-300 hover:bg-lavender hover:text-navy active:scale-98"
           >
             <span>{primaryLabel}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <Link
             to={secondaryTo}
-            className="inline-flex items-center gap-2 rounded-sm border border-white/25 bg-transparent px-3 py-2 text-sm font-medium text-white transition-colors duration-300 hover:border-gold hover:text-gold active:scale-98"
+            className="inline-flex items-center gap-2 rounded-sm border border-lavender/40 bg-navy/60 px-3 py-2 text-sm font-medium text-white transition-colors duration-300 hover:border-lavender hover:bg-navy active:scale-98"
           >
             <span>{secondaryLabel}</span>
           </Link>
           <a
             href={`mailto:${SITE_CONFIG.email}`}
-            className="font-mono text-xs text-ivory/80 underline-offset-4 hover:text-gold hover:underline"
+            className="font-mono text-xs text-lavender underline-offset-4 hover:text-white hover:underline"
           >
             {SITE_CONFIG.email}
           </a>

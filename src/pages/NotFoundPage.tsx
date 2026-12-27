@@ -15,28 +15,28 @@ export function NotFoundPage() {
   }, []);
 
   return (
-    <section className="bg-ivory py-24 lg:py-32">
+    <section className="bg-royal py-24 lg:py-32">
       <div className="mx-auto max-w-3xl px-4 text-center sm:px-8">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-forest">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-lavender">
           404 · PAGE NOT FOUND
         </p>
-        <h1 className="mt-4 font-serif text-4xl font-semibold text-forest sm:text-5xl">
+        <h1 className="mt-4 font-serif text-4xl font-semibold text-white sm:text-5xl">
           This page could not be found
         </h1>
-        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-charcoal/85">
+        <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/85">
           Return to the Rivia Global home page, review our Makhana export grades, or contact our export desk directly.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 rounded-sm bg-forest px-3 py-2 text-sm font-medium text-white transition-colors duration-300 hover:bg-charcoal active:scale-98"
+            className="inline-flex items-center gap-2 rounded-sm bg-violet px-3 py-2 text-sm font-medium text-white transition-colors duration-300 hover:bg-lavender hover:text-navy active:scale-98"
           >
             <span>Return Home</span>
-            <ArrowRight className="h-4 w-4 text-gold" aria-hidden="true" />
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 rounded-sm border border-forest bg-white px-3 py-2 text-sm font-medium text-forest transition-colors duration-300 hover:bg-forest hover:text-white active:scale-98"
+            className="inline-flex items-center gap-2 rounded-sm border border-lavender/40 bg-navy px-3 py-2 text-sm font-medium text-white transition-colors duration-300 hover:border-lavender hover:bg-indigo active:scale-98"
           >
             <span>Request a Quote</span>
           </Link>

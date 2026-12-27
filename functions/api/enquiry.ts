@@ -19,9 +19,8 @@ const MAX_REQUEST_BYTES = 16 * 1024;
 const RESEND_TIMEOUT_MS = 8000;
 
 const GRADE_DISPLAY_NAMES: Record<EnquiryPayload['preferredGrade'], string> = {
+  '5-suta': '5 Suta Makhana',
   '6-suta': '6 Suta Makhana',
-  '7-suta': '7 Suta Makhana',
-  '8-suta': '8 Suta Makhana',
 };
 
 function jsonResponse(
@@ -58,19 +57,19 @@ export function buildEnquiryEmailHtml(data: EnquiryPayload): string {
     .map(
       ([label, value]) => `
         <tr>
-          <td style="padding:10px 14px;border:1px solid #d9d2c4;background:#f4efe5;font-weight:600;color:#183b32;width:34%;vertical-align:top;">${escapeHtml(label)}</td>
-          <td style="padding:10px 14px;border:1px solid #d9d2c4;background:#ffffff;color:#292a27;white-space:pre-wrap;">${escapeHtml(value)}</td>
+          <td style="padding:10px 14px;border:1px solid #352c94;background:#171078;font-weight:600;color:#b9a2ef;width:34%;vertical-align:top;">${escapeHtml(label)}</td>
+          <td style="padding:10px 14px;border:1px solid #352c94;background:#09083f;color:#ffffff;white-space:pre-wrap;">${escapeHtml(value)}</td>
         </tr>`
     )
     .join('');
 
   return `
-    <div style="font-family:Arial,sans-serif;max-width:680px;margin:0 auto;padding:24px;background:#f4efe5;color:#292a27;">
-      <div style="background:#183b32;color:#ffffff;padding:20px 24px;">
-        <p style="margin:0 0 6px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#c4a779;">Rivia Global Export Desk</p>
-        <h1 style="margin:0;font-size:22px;font-weight:600;">New B2B Makhana Export Enquiry</h1>
+    <div style="font-family:Arial,sans-serif;max-width:680px;margin:0 auto;padding:24px;background:#2116c8;color:#ffffff;">
+      <div style="background:#09083f;color:#ffffff;padding:20px 24px;border-bottom:2px solid #7138c8;">
+        <p style="margin:0 0 6px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#b9a2ef;">Rivia Global Export Desk</p>
+        <h1 style="margin:0;font-size:22px;font-weight:600;color:#ffffff;">New B2B Makhana Export Enquiry</h1>
       </div>
-      <div style="background:#ffffff;padding:20px 24px;border:1px solid #d9d2c4;">
+      <div style="background:#09083f;padding:20px 24px;border:1px solid #352c94;">
         <table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;">
           ${rowsHtml}
         </table>

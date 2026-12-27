@@ -45,14 +45,15 @@ function renderAt(route: string): void {
 }
 
 describe('normalizeGradeParam', () => {
-  it('accepts valid 6-suta, 7-suta, and 8-suta query values', () => {
-    expect(normalizeGradeParam('6-suta')).toBe('6-suta');
-    expect(normalizeGradeParam(' 7-SUTA ')).toBe('7-suta');
-    expect(normalizeGradeParam('8-suta')).toBe('8-suta');
+  it('accepts valid 5-suta and 6-suta query values', () => {
+    expect(normalizeGradeParam('5-suta')).toBe('5-suta');
+    expect(normalizeGradeParam(' 6-SUTA ')).toBe('6-suta');
   });
 
-  it('rejects null or arbitrary query strings back to empty string', () => {
+  it('rejects null, 7-suta, 8-suta, or arbitrary query strings back to empty string', () => {
     expect(normalizeGradeParam(null)).toBe('');
+    expect(normalizeGradeParam('7-suta')).toBe('');
+    expect(normalizeGradeParam('8-suta')).toBe('');
     expect(normalizeGradeParam('9-suta')).toBe('');
     expect(normalizeGradeParam('<script>')).toBe('');
   });
@@ -62,7 +63,7 @@ describe('routes and UI interactions', () => {
   it.each([
     ['/', 'Rooted in India.'],
     ['/about', 'Grounded in Bihar heritage'],
-    ['/products', '6 Suta Makhana'],
+    ['/products', '5 Suta Makhana'],
     ['/quality', 'Disciplined care from pond harvest'],
     ['/markets', 'Prepared for international importers'],
     ['/contact', 'Start a direct export conversation'],
@@ -73,14 +74,14 @@ describe('routes and UI interactions', () => {
     expect(container.textContent).toContain(expectedText);
   });
 
-  it('prefills Preferred Product Grade from /contact?grade=7-suta', () => {
-    renderAt('/contact?grade=7-suta');
+  it('prefills Preferred Product Grade from /contact?grade=5-suta', () => {
+    renderAt('/contact?grade=5-suta');
     const selectValid = container.querySelector<HTMLSelectElement>('#preferredGrade');
-    expect(selectValid?.value).toBe('7-suta');
+    expect(selectValid?.value).toBe('5-suta');
   });
 
-  it('rejects invalid grade query param back to empty string', () => {
-    renderAt('/contact?grade=invalid-grade');
+  it('rejects removed or invalid grade query param back to empty string', () => {
+    renderAt('/contact?grade=7-suta');
     const selectInvalid = container.querySelector<HTMLSelectElement>('#preferredGrade');
     expect(selectInvalid?.value).toBe('');
   });
@@ -153,7 +154,7 @@ describe('routes and UI interactions', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2026-12-24T12:00:00Z'));
 
-    renderAt('/contact?grade=8-suta');
+    renderAt('/contact?grade=6-suta');
     const form = container.querySelector<HTMLFormElement>('form');
     expect(form).not.toBeNull();
 
@@ -187,7 +188,7 @@ describe('routes and UI interactions', () => {
       setInputValue('#destinationPort', 'Jebel Ali');
       setInputValue('#requiredQuantity', 'Initial trial order enquiry');
       setInputValue('#packagingRequirements', 'Bulk moisture barrier cartons');
-      setInputValue('#additionalMessage', 'Please share 8 Suta lot availability.');
+      setInputValue('#additionalMessage', 'Please share 6 Suta lot availability.');
     };
 
     act(fillValidForm);
@@ -213,7 +214,7 @@ describe('routes and UI interactions', () => {
 });
 
 describe('data integrity, non-fabrication, and static assets', () => {
-  it('contains zero banned unverified certification or fabricated claim phrases across data, pages, and index.html', () => {
+  it('contains zero banned unverified certification, removed Suta grades, or fabricated claims', () => {
     const pagesDir = path.resolve(process.cwd(), 'src/pages');
     const pageSources = fs
       .readdirSync(pagesDir)
@@ -245,11 +246,15 @@ describe('data integrity, non-fabrication, and static assets', () => {
       /\byears of experience\b/i,
       /\bfounded\b/i,
       /\bsince\s+\d{4}\b/i,
+      /\b7[\s-]suta\b/i,
+      /\b8[\s-]suta\b/i,
     ];
 
     for (const pattern of bannedPatterns) {
       expect(serialized).not.toMatch(pattern);
     }
+
+    expect(MAKHANA_GRADES.map((g) => g.id)).toEqual(['5-suta', '6-suta']);
   });
 
   it('ensures sitemap.xml covers all 6 core routes and /privacy', () => {

@@ -13,10 +13,10 @@ const validBody = {
   phoneWhatsapp: '+1 415 555 0144',
   country: 'United States',
   destinationPort: 'Oakland',
-  preferredGrade: '8-suta',
+  preferredGrade: '5-suta',
   requiredQuantity: 'Sample carton plus initial wholesale discussion',
   packagingRequirements: 'Moisture protective bulk cartons',
-  additionalMessage: 'Looking for <b>8 Suta</b> harvest details.',
+  additionalMessage: 'Looking for <b>5 Suta</b> harvest details.',
   website: '',
   submittedAfterMs: 4200,
 };
@@ -29,12 +29,12 @@ describe('buildEnquiryEmailHtml', () => {
   it('HTML-escapes all user inputs in the email body', () => {
     const html = buildEnquiryEmailHtml({
       ...validBody,
-      preferredGrade: '8-suta',
+      preferredGrade: '5-suta',
     });
 
     expect(html).not.toContain('<script>');
     expect(html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
-    expect(html).toContain('&lt;b&gt;8 Suta&lt;/b&gt;');
+    expect(html).toContain('&lt;b&gt;5 Suta&lt;/b&gt;');
   });
 });
 

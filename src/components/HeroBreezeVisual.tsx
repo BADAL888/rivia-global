@@ -288,7 +288,7 @@ export function HeroBreezeVisual({ src, alt, className = '' }: HeroBreezeVisualP
   }, [src]);
 
   return (
-    <div ref={containerRef} className={`relative overflow-hidden bg-ivory ${className}`}>
+    <div ref={containerRef} className={`relative overflow-hidden bg-navy ${className}`}>
       <img
         src={src}
         alt={alt}

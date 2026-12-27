@@ -60,103 +60,71 @@ export const GENERAL_PRODUCT_INFO: readonly GeneralProductSpec[] = [
 
 export const MAKHANA_GRADES: readonly MakhanaGrade[] = [
   {
-    id: '6-suta',
+    id: '5-suta',
     code: 'GRADE 01',
-    name: '6 Suta Makhana',
-    shortName: '6 Suta',
-    image: '/images/makhana-6-suta.jpg',
-    alt: 'Natural white 6 Suta popped Indian Makhana kernels arranged on warm ivory stone',
+    name: '5 Suta Makhana',
+    shortName: '5 Suta',
+    image: '/images/makhana-5-suta.jpg',
+    alt: 'Natural white 5 Suta popped Indian Makhana kernels arranged cleanly on dark stone',
     summary:
-      'Consistent whole popped kernels suited to commercial snack seasoning lines, foodservice kitchens, and high volume retail assortments.',
+      'Versatile commercial grade whole popped kernels suited to roasted snack production, foodservice kitchens, and wholesale bulk distribution.',
     gradeInfo:
-      'Sorted cleanly for uniform batch handling, steady roasting response, and dependable kernel integrity across bulk shipments.',
+      'Sorted cleanly for consistent batch roasting, even seasoning coverage, and reliable kernel integrity across bulk export shipments.',
     characteristics: [
       'Cleanly graded whole popped kernels with natural ivory finish',
-      'Balanced kernel structure suited for flavoured roasting and seasoning',
+      'Consistent kernel density suited for commercial roasting and seasoning',
       'Hygienically inspected and packed for moisture protection during transit',
     ],
     applications: [
       'Roasted and seasoned snack manufacturing',
       'Wholesale distribution and foodservice supply',
-      'Value focused retail snack packs',
+      'Everyday retail snack assortments',
     ],
     packagingAvailability:
       'Available in export grade bulk packs or custom formats upon buyer specification.',
   },
   {
-    id: '7-suta',
+    id: '6-suta',
     code: 'GRADE 02',
-    name: '7 Suta Makhana',
-    shortName: '7 Suta',
-    image: '/images/makhana-7-suta.jpg',
-    alt: 'Plump rounded 7 Suta popped Makhana kernels in balanced studio lighting',
+    name: '6 Suta Makhana',
+    shortName: '6 Suta',
+    image: '/images/makhana-6-suta.jpg',
+    alt: 'Bold rounded 6 Suta popped Indian Makhana kernels presented in artisanal bowl',
     summary:
-      'Well rounded, visually prominent Makhana offering strong visual appeal for premium retail shelves and gourmet snack brands.',
+      'Larger, fuller popped Makhana selection offering elevated visual appeal for premium retail packs, specialty grocers, and flagship snack lines.',
     gradeInfo:
-      'Positioned between everyday commercial grading and flagship jumbo selection, balancing visual presentation with versatile processing performance.',
+      'Selected for generous popped profile and clean white appearance where shelf presentation and whole kernel fullness matter.',
     characteristics: [
       'Fuller popped profile with crisp, light texture',
-      'Uniform visual appearance suited to transparent retail windows and pouches',
+      'Uniform visual appearance suited to premium retail pouches and jars',
       'Carefully sorted to reduce broken pieces and surface husk',
     ],
     applications: [
       'Premium consumer snack brands',
       'Specialty grocery and health food retail',
-      'Private label snack ranges',
+      'Private label and gourmet snack ranges',
     ],
     packagingAvailability:
       'Prepared in moisture protective bulk cartons or buyer specified packaging formats.',
-  },
-  {
-    id: '8-suta',
-    code: 'GRADE 03',
-    name: '8 Suta Makhana',
-    shortName: '8 Suta',
-    image: '/images/makhana-8-suta.jpg',
-    alt: 'Large bold 8 Suta flagship popped Makhana kernels presented on neutral surface',
-    summary:
-      'Bold, standout Makhana selection curated for flagship gourmet lines, gifting assortments, and discerning specialty importers.',
-    gradeInfo:
-      'Selected for prominent kernel size and clean white appearance where visual presentation defines shelf positioning.',
-    characteristics: [
-      'Bold popped kernel presence with clean natural colour',
-      'Careful hand and sieve selection focused on whole kernel appearance',
-      'Low debris sorting tailored for premium consumer facing packs',
-    ],
-    applications: [
-      'Flagship gourmet and artisan snack collections',
-      'Curated gifting and specialty food hampers',
-      'Premium international retail labels',
-    ],
-    packagingAvailability:
-      'Supplied in protective bulk export packaging subject to harvest availability and buyer confirmation.',
   },
 ];
 
 export const GRADE_COMPARISON_ROWS: readonly GradeComparisonRow[] = [
   {
-    gradeId: '6-suta',
-    gradeName: '6 Suta Makhana',
+    gradeId: '5-suta',
+    gradeName: '5 Suta Makhana',
     visualProfile: 'Compact to mid sized whole popped kernels',
     typicalBuyerFit: 'Snack manufacturers, wholesalers, and foodservice buyers',
     packagingApproach: 'Bulk export cartons or buyer specified packs',
     supplyBasis: 'Prepared to order subject to harvest availability',
   },
   {
-    gradeId: '7-suta',
-    gradeName: '7 Suta Makhana',
-    visualProfile: 'Balanced, plump everyday premium kernel profile',
-    typicalBuyerFit: 'Retail food brands, specialty importers, and private labels',
-    packagingApproach: 'Bulk export cartons or buyer specified packs',
-    supplyBasis: 'Prepared to order subject to harvest availability',
-  },
-  {
-    gradeId: '8-suta',
-    gradeName: '8 Suta Makhana',
-    visualProfile: 'Bold flagship kernel selection with prominent presence',
-    typicalBuyerFit: 'Gourmet retail lines, specialty gifting, and flagship brands',
-    packagingApproach: 'Protective bulk export packs subject to buyer confirmation',
-    supplyBasis: 'Prepared to order subject to seasonal grade availability',
+    gradeId: '6-suta',
+    gradeName: '6 Suta Makhana',
+    visualProfile: 'Fuller, prominent popped kernel profile',
+    typicalBuyerFit: 'Premium retail food brands, specialty importers, and private labels',
+    packagingApproach: 'Protective bulk export packs or buyer specified formats',
+    supplyBasis: 'Prepared to order subject to seasonal harvest availability',
   },
 ];
 
@@ -165,7 +133,7 @@ export function normalizeGradeParam(value: string | null): ProductGradeOption {
     return '';
   }
   const normalized = value.trim().toLowerCase();
-  if (normalized === '6-suta' || normalized === '7-suta' || normalized === '8-suta') {
+  if (normalized === '5-suta' || normalized === '6-suta') {
     return normalized;
   }
   return '';
