@@ -1,6 +1,9 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import gsap from 'gsap';
 import { ArrowRight } from 'lucide-react';
 import { SITE_CONFIG } from '../data/site';
+import { prefersReducedMotion } from '../lib/gsap';
 
 interface CtaBannerProps {
   eyebrow?: string;
@@ -21,9 +24,53 @@ export function CtaBanner({
   secondaryLabel = 'Explore Grades',
   secondaryTo = '/products',
 }: CtaBannerProps) {
+  const bannerRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const el = bannerRef.current;
+    if (!el || prefersReducedMotion()) {
+      return;
+    }
+    const ctx = gsap.context(() => {
+      const floaters = gsap.utils.toArray<HTMLElement>('[data-cta-flower]', el);
+      floaters.forEach((node, idx) => {
+        gsap.to(node, {
+          rotation: idx % 2 === 0 ? -2.4 : 2.6,
+          y: idx % 2 === 0 ? -5 : 5,
+          transformOrigin: '50% 60%',
+          duration: 5.8 + idx * 0.8,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+        });
+      });
+    }, el);
+    return () => {
+      ctx.revert();
+    };
+  }, []);
+
   return (
-    <section className="border-t border-ink/20 bg-stone text-ink">
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-16 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:py-20">
+    <section
+      ref={bannerRef}
+      className="relative overflow-hidden border-t border-ink/20 bg-stone text-ink"
+    >
+      <img
+        data-cta-flower
+        src="/images/flower-star.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-10 -left-10 hidden w-44 opacity-80 select-none lg:block"
+      />
+      <img
+        data-cta-flower
+        src="/images/flower-profile.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-10 -bottom-6 hidden w-48 opacity-85 select-none md:block lg:w-56"
+      />
+
+      <div className="relative z-10 mx-auto flex max-w-7xl flex-col gap-8 px-4 py-16 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:py-20">
         <div className="max-w-2xl">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-violet">
             {eyebrow}

@@ -15,21 +15,26 @@ export function PageHero({
   subtitle,
   variant = 'sand',
 }: PageHeroProps) {
-  const bloomRef = useRef<HTMLImageElement | null>(null);
+  const heroRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    const el = bloomRef.current;
+    const el = heroRef.current;
     if (!el || prefersReducedMotion()) {
       return;
     }
     const ctx = gsap.context(() => {
-      gsap.to(el, {
-        rotation: 2.5,
-        y: 6,
-        duration: 5.5,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
+      const floaters = gsap.utils.toArray<HTMLElement>('[data-hero-flower]', el);
+      floaters.forEach((node, idx) => {
+        gsap.to(node, {
+          rotation: idx % 2 === 0 ? 2.8 : -2.6,
+          x: idx % 2 === 0 ? 5 : -5,
+          y: idx % 2 === 0 ? 6 : -6,
+          transformOrigin: '50% 50%',
+          duration: 5.2 + idx * 0.7,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+        });
       });
     }, el);
     return () => {
@@ -39,16 +44,31 @@ export function PageHero({
 
   return (
     <section
+      ref={heroRef}
       className={`relative overflow-hidden border-b border-ink/20 ${
         variant === 'stone' ? 'bg-stone' : 'bg-sand'
       } text-ink`}
     >
       <img
-        ref={bloomRef}
+        data-hero-flower
         src="/images/flower-top.png"
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute -top-12 -right-14 hidden w-64 opacity-25 select-none md:block lg:w-80 lg:opacity-35"
+        className="pointer-events-none absolute -top-10 -right-12 hidden w-56 opacity-80 select-none md:block lg:w-72"
+      />
+      <img
+        data-hero-flower
+        src="/images/flower-bloom.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-8 -bottom-8 w-32 opacity-80 select-none md:right-36 md:-bottom-10 md:w-44 lg:right-48 lg:w-52"
+      />
+      <img
+        data-hero-flower
+        src="/images/flower-star.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 -right-12 hidden w-44 -translate-y-1/2 opacity-75 select-none xl:block"
       />
       <div className="relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-8 lg:py-24">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-violet">

@@ -25,9 +25,6 @@ function formatBiharTime(): string {
 
 export function HomePage() {
   const pageRef = useRef<HTMLDivElement | null>(null);
-  const hangingFlowerRef = useRef<HTMLImageElement | null>(null);
-  const topFlowerRef = useRef<HTMLImageElement | null>(null);
-  const uprightFlowerRef = useRef<HTMLImageElement | null>(null);
   const [biharTime, setBiharTime] = useState(() => formatBiharTime());
 
   useGsapReveal(pageRef);
@@ -49,49 +46,32 @@ export function HomePage() {
     };
   }, []);
 
-  // Slow-air breeze sway on the three Euryale ferox botanical cutouts
+  // Slow-air breeze sway across all Euryale ferox botanical cutouts
   useEffect(() => {
-    if (prefersReducedMotion()) {
+    const root = pageRef.current;
+    if (!root || prefersReducedMotion()) {
       return;
     }
 
     const ctx = gsap.context(() => {
-      if (hangingFlowerRef.current) {
-        gsap.to(hangingFlowerRef.current, {
-          rotation: 3.2,
-          x: 6,
-          y: 4,
-          transformOrigin: '50% 0%',
-          duration: 5.8,
+      const airFlowers = gsap.utils.toArray<HTMLElement>('[data-air-flower]', root);
+      airFlowers.forEach((flower, idx) => {
+        const origin = flower.dataset.airOrigin ?? '50% 50%';
+        const dir = idx % 2 === 0 ? 1 : -1;
+        gsap.to(flower, {
+          rotation: dir * (2.2 + (idx % 3) * 0.6),
+          x: dir * (4 + (idx % 3) * 1.5),
+          y: -dir * (3 + (idx % 2) * 3),
+          scale: 1 + (idx % 2) * 0.018,
+          transformOrigin: origin,
+          duration: 5.2 + (idx % 4) * 0.65,
+          delay: (idx % 3) * 0.35,
           repeat: -1,
           yoyo: true,
           ease: 'sine.inOut',
         });
-      }
-      if (topFlowerRef.current) {
-        gsap.to(topFlowerRef.current, {
-          rotation: -3.5,
-          y: -7,
-          scale: 1.02,
-          transformOrigin: '50% 50%',
-          duration: 6.4,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-        });
-      }
-      if (uprightFlowerRef.current) {
-        gsap.to(uprightFlowerRef.current, {
-          rotation: 2.6,
-          x: -5,
-          transformOrigin: '50% 100%',
-          duration: 6.2,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-        });
-      }
-    }, pageRef);
+      });
+    }, root);
 
     return () => {
       ctx.revert();
@@ -102,19 +82,45 @@ export function HomePage() {
 
   return (
     <div ref={pageRef}>
-      {/* Botanical Soft Sand Hero with Euryale ferox Cutouts */}
-      <section className="relative min-h-[540px] overflow-hidden border-b border-ink/20 bg-sand lg:min-h-[640px]">
+      {/* Botanical Soft Sand Hero with Layered Euryale ferox Cutouts */}
+      <section className="relative min-h-[560px] overflow-hidden border-b border-ink/20 bg-sand lg:min-h-[650px]">
         {/* Hanging Euryale ferox blossom top-left */}
         <img
-          ref={hangingFlowerRef}
+          data-air-flower
+          data-air-origin="50% 0%"
           src={HOME_DATA.hero.flowers.hanging.src}
           alt={HOME_DATA.hero.flowers.hanging.alt}
           className="pointer-events-none absolute -top-2 -left-6 w-36 select-none opacity-90 sm:-left-6 sm:w-64 lg:left-2 lg:w-80"
         />
 
+        {/* Upright side-profile thorny bloom rising at bottom-left */}
+        <img
+          data-air-flower
+          data-air-origin="50% 100%"
+          src={HOME_DATA.hero.flowers.profile.src}
+          alt={HOME_DATA.hero.flowers.profile.alt}
+          className="pointer-events-none absolute -bottom-3 -left-8 w-32 select-none opacity-88 sm:-left-6 sm:bottom-0 sm:w-52 lg:left-4 lg:w-64"
+        />
+
+        {/* Mid-left three-quarter bloom accent on wide screens */}
+        <img
+          data-air-flower
+          src={HOME_DATA.hero.flowers.bloom.src}
+          alt={HOME_DATA.hero.flowers.bloom.alt}
+          className="pointer-events-none absolute top-1/2 -left-16 hidden w-44 -translate-y-1/2 select-none opacity-85 xl:block xl:w-52"
+        />
+
+        {/* Symmetrical spiky star blossom upper-right */}
+        <img
+          data-air-flower
+          src={HOME_DATA.hero.flowers.star.src}
+          alt={HOME_DATA.hero.flowers.star.alt}
+          className="pointer-events-none absolute top-20 -right-12 hidden w-44 select-none opacity-85 sm:block lg:top-24 lg:right-6 lg:w-56"
+        />
+
         {/* Overhead blossom tucked bottom-right */}
         <img
-          ref={topFlowerRef}
+          data-air-flower
           src={HOME_DATA.hero.flowers.top.src}
           alt={HOME_DATA.hero.flowers.top.alt}
           className="pointer-events-none absolute -right-8 bottom-1 w-32 select-none opacity-85 sm:-right-8 sm:bottom-4 sm:w-60 lg:right-4 lg:w-72"
@@ -132,7 +138,7 @@ export function HomePage() {
           </div>
         </div>
 
-        <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 pt-20 pb-24 text-center sm:px-8 sm:pt-12 lg:pt-16 lg:pb-28">
+        <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 pt-20 pb-28 text-center sm:px-8 sm:pt-12 sm:pb-24 lg:pt-16 lg:pb-28">
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-violet">
             {SITE_CONFIG.brandName} · {SITE_CONFIG.origin}
           </p>
@@ -188,7 +194,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Numbered Product Grades (01, 02, 03) with Upright Blossom Behind Card 03 */}
+      {/* Numbered Product Grades (01, 02, 03) framed by Botanical Blooms */}
       <section className="relative overflow-hidden border-b border-ink/20 bg-sand py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div data-reveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -210,14 +216,34 @@ export function HomePage() {
           </div>
 
           <div className="relative mt-14">
+            {/* Bloom drifting behind top-left Card 01 */}
+            <img
+              data-air-flower
+              src={HOME_DATA.hero.flowers.bloom.src}
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+              className="pointer-events-none absolute -top-20 -left-10 z-0 hidden w-56 select-none opacity-80 lg:block xl:-left-14 xl:w-64"
+            />
+
             {/* Upright thorny Euryale ferox bloom rising behind Card 03 */}
             <img
-              ref={uprightFlowerRef}
+              data-air-flower
+              data-air-origin="50% 100%"
               src={HOME_DATA.hero.flowers.upright.src}
               alt={HOME_DATA.hero.flowers.upright.alt}
-              loading="lazy"
               decoding="async"
               className="pointer-events-none absolute -top-24 -right-10 z-0 hidden w-72 select-none opacity-90 lg:block xl:-right-12 xl:w-80"
+            />
+
+            {/* Star blossom peeking behind bottom-right of Card 03 */}
+            <img
+              data-air-flower
+              src={HOME_DATA.hero.flowers.star.src}
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+              className="pointer-events-none absolute -right-12 -bottom-20 z-0 hidden w-52 select-none opacity-80 lg:block xl:w-60"
             />
 
             <div
@@ -343,8 +369,17 @@ export function HomePage() {
       </section>
 
       {/* Bihar Sourcing & Heritage Story with ScrollTextReveal */}
-      <section className="border-b border-ink/20 bg-sand py-20 lg:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+      <section className="relative overflow-hidden border-b border-ink/20 bg-sand py-20 lg:py-24">
+        <img
+          data-air-flower
+          data-air-origin="50% 100%"
+          src={HOME_DATA.hero.flowers.profile.src}
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          className="pointer-events-none absolute -top-6 -right-12 hidden w-56 select-none opacity-80 lg:block xl:w-64"
+        />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-violet">
             {HOME_DATA.heritageStory.eyebrow}
           </p>

@@ -31,6 +31,18 @@ export const HOME_DATA = {
         src: '/images/flower-upright.png',
         alt: 'Upright Euryale ferox lotus flower on thorny stem',
       },
+      star: {
+        src: '/images/flower-star.png',
+        alt: 'Symmetrical top blossom of spiky purple Euryale ferox lotus with dewdrops',
+      },
+      profile: {
+        src: '/images/flower-profile.png',
+        alt: 'Side profile of purple Euryale ferox lotus flower with thorny green stem',
+      },
+      bloom: {
+        src: '/images/flower-bloom.png',
+        alt: 'Three-quarter bloom of purple Euryale ferox lotus covered in morning dew',
+      },
     },
   },
   intro: {
