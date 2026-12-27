@@ -51,20 +51,20 @@ export function QualityPage() {
       />
 
       {/* Quality Intro */}
-      <section className="border-b border-lavender/20 bg-royal py-20 lg:py-24">
+      <section className="border-b border-ink/20 bg-sand py-20 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-8 lg:grid-cols-2 lg:items-center">
           <div data-reveal>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-lavender">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-violet">
               QUALITY DISCIPLINE
             </p>
-            <h2 className="mt-3 font-serif text-3xl font-semibold text-white sm:text-4xl">
+            <h2 className="mt-3 font-serif text-3xl font-semibold text-ink sm:text-4xl">
               {QUALITY_DATA.intro.title}
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-white/90">
+            <p className="mt-4 text-base leading-relaxed text-ink/85">
               {QUALITY_DATA.intro.body}
             </p>
           </div>
-          <div data-reveal className="aspect-[4/3] overflow-hidden border border-lavender/25 bg-navy">
+          <div data-reveal className="aspect-[4/3] overflow-hidden rounded-xl border border-ink/25 bg-card">
             <img
               src={QUALITY_DATA.intro.image}
               alt={QUALITY_DATA.intro.imageAlt}
@@ -77,13 +77,13 @@ export function QualityPage() {
       </section>
 
       {/* Interactive 6-Stage Quality Protocol */}
-      <section className="bg-indigo py-20 lg:py-24">
+      <section className="bg-stone py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div data-reveal className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-lavender">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-violet">
               SIX STAGE PROTOCOL
             </p>
-            <h2 className="mt-3 font-serif text-3xl font-semibold text-white sm:text-4xl">
+            <h2 className="mt-3 font-serif text-3xl font-semibold text-ink sm:text-4xl">
               Inspect every stage of handling
             </h2>
           </div>
@@ -106,16 +106,20 @@ export function QualityPage() {
                     aria-controls={`quality-panel-${stage.step}`}
                     onClick={() => setActiveStepIndex(index)}
                     onKeyDown={(e) => handleTabKeyDown(e, index)}
-                    className={`flex items-start gap-4 border p-4 text-left transition-colors duration-300 active:scale-98 ${
+                    className={`flex items-start gap-4 rounded-xl border p-4 text-left transition-colors duration-300 active:scale-98 ${
                       isSelected
-                        ? 'border-lavender bg-violet text-white'
-                        : 'border-lavender/20 bg-navy text-white/90 hover:border-lavender'
+                        ? 'border-ink bg-ink text-sand'
+                        : 'border-ink/25 bg-card text-ink hover:border-violet'
                     }`}
                   >
-                    <span className="font-mono text-xs tracking-[0.18em] text-lavender">
+                    <span
+                      className={`font-mono text-xs tracking-[0.18em] ${
+                        isSelected ? 'text-sage' : 'text-violet'
+                      }`}
+                    >
                       {stage.step}
                     </span>
-                    <span className="font-serif text-xl font-semibold leading-snug text-white">
+                    <span className="font-serif text-xl font-semibold leading-snug">
                       {stage.title}
                     </span>
                   </button>
@@ -128,18 +132,18 @@ export function QualityPage() {
               role="tabpanel"
               tabIndex={0}
               aria-labelledby={`quality-tab-${activeStage.step}`}
-              className="border border-lavender/25 bg-navy p-8 sm:p-10"
+              className="rounded-xl border border-ink/25 bg-card p-8 sm:p-10"
             >
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-lavender">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-violet">
                 STAGE {activeStage.step} OF 06
               </p>
-              <h3 className="mt-3 font-serif text-3xl font-semibold text-white sm:text-4xl">
+              <h3 className="mt-3 font-serif text-3xl font-semibold text-ink sm:text-4xl">
                 {activeStage.title}
               </h3>
-              <p className="mt-4 font-serif text-xl font-medium text-lavender">
+              <p className="mt-4 font-serif text-xl font-medium text-ink">
                 {activeStage.summary}
               </p>
-              <p className="mt-4 border-t border-lavender/20 pt-5 text-base leading-relaxed text-white/90">
+              <p className="mt-4 border-t border-ink/15 pt-5 text-base leading-relaxed text-ink/85">
                 {activeStage.detail}
               </p>
             </div>
@@ -154,15 +158,15 @@ export function QualityPage() {
               <article
                 key={stage.step}
                 data-reveal-item
-                className="border border-lavender/25 bg-navy p-6"
+                className="rounded-xl border border-ink/25 bg-card p-6"
               >
-                <span className="font-mono text-xs tracking-[0.18em] text-lavender">
+                <span className="font-mono text-xs tracking-[0.18em] text-violet">
                   STAGE {stage.step}
                 </span>
-                <h3 className="mt-2 font-serif text-2xl font-semibold text-white">
+                <h3 className="mt-2 font-serif text-2xl font-semibold text-ink">
                   {stage.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/85">
+                <p className="mt-3 text-sm leading-relaxed text-ink/80">
                   {stage.detail}
                 </p>
               </article>

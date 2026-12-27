@@ -35,6 +35,12 @@ describe('buildEnquiryEmailHtml', () => {
     expect(html).not.toContain('<script>');
     expect(html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
     expect(html).toContain('&lt;b&gt;5 Suta&lt;/b&gt;');
+
+    const plusHtml = buildEnquiryEmailHtml({
+      ...validBody,
+      preferredGrade: '6-plus-suta',
+    });
+    expect(plusHtml).toContain('6+ Suta Makhana');
   });
 });
 

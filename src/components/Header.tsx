@@ -203,33 +203,54 @@ export function Header({ onOpenChange }: HeaderProps) {
   }, [isOpen]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-lavender/20 bg-navy/95 text-white backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-8">
+    <header className="sticky top-0 z-50 border-b border-ink/20 bg-sand/95 text-ink backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-8">
         <Link
           to="/"
-          className="group inline-flex items-center gap-3 text-white transition-opacity duration-300 hover:opacity-90"
+          className="group inline-flex shrink-0 items-center gap-3 text-ink transition-opacity duration-300 hover:opacity-80"
           aria-label="Rivia Global Home"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-md border border-lavender/30 bg-indigo text-white transition-transform duration-300 group-active:scale-98">
-            <BrandMark />
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-sand transition-transform duration-300 group-active:scale-98">
+            <BrandMark className="h-5 w-5" />
           </span>
           <span className="flex flex-col">
-            <span className="font-serif text-2xl font-semibold tracking-tight text-white leading-none">
+            <span className="font-serif text-xl font-semibold tracking-tight text-ink sm:text-2xl leading-none">
               {SITE_CONFIG.brandName}
             </span>
-            <span className="mt-1 font-mono text-xs uppercase tracking-[0.18em] text-lavender leading-none">
+            <span className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.16em] text-ink/65 leading-none">
               Bihar, India
             </span>
           </span>
         </Link>
 
-        <div className="flex items-center gap-3 sm:gap-4">
+        {/* Desktop 6-link horizontal bar matching reference layout */}
+        <nav aria-label="Primary navigation" className="hidden items-center gap-6 lg:flex xl:gap-8">
+          {SITE_CONFIG.navItems.map((item) => {
+            const isActive = location.pathname === item.path;
+            return (
+              <Link
+                key={item.path}
+                to={item.path}
+                aria-current={isActive ? 'page' : undefined}
+                className={`font-mono text-xs uppercase tracking-[0.14em] transition-colors duration-300 ${
+                  isActive
+                    ? 'font-semibold text-violet underline decoration-violet decoration-2 underline-offset-8'
+                    : 'text-ink/80 hover:text-violet'
+                }`}
+              >
+                {item.shortLabel}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center gap-3">
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 rounded-sm bg-violet px-3 py-2 text-sm font-medium text-white transition-colors duration-300 hover:bg-lavender hover:text-navy active:scale-98"
+            className="hidden items-center gap-2 whitespace-nowrap rounded-full bg-ink px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] text-sand transition-colors duration-300 hover:bg-violet hover:text-white active:scale-98 sm:inline-flex"
           >
             <span>Request a Quote</span>
-            <ArrowRight className="h-4 w-4 text-lavender group-hover:text-navy" aria-hidden="true" />
+            <ArrowRight className="h-3.5 w-3.5 text-lavender" aria-hidden="true" />
           </Link>
 
           <button
@@ -239,21 +260,21 @@ export function Header({ onOpenChange }: HeaderProps) {
             aria-expanded={isOpen}
             aria-controls="site-nav-drawer"
             aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-sm border border-lavender/30 bg-indigo text-white transition-colors duration-300 hover:border-lavender hover:bg-violet active:scale-98"
+            className="inline-flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-full border border-ink/25 bg-card text-ink transition-colors duration-300 hover:border-violet active:scale-98 lg:hidden"
           >
             <span
               ref={line1Ref}
-              className="block h-[2px] w-5 origin-center bg-white"
+              className="block h-[2px] w-4 origin-center bg-ink"
               aria-hidden="true"
             />
             <span
               ref={line2Ref}
-              className="block h-[2px] w-5 origin-center bg-white"
+              className="block h-[2px] w-4 origin-center bg-ink"
               aria-hidden="true"
             />
             <span
               ref={line3Ref}
-              className="block h-[2px] w-5 origin-center bg-white"
+              className="block h-[2px] w-4 origin-center bg-ink"
               aria-hidden="true"
             />
           </button>
@@ -267,17 +288,17 @@ export function Header({ onOpenChange }: HeaderProps) {
           role="dialog"
           aria-modal="true"
           aria-label="Primary site navigation"
-          className="bg-gradient-indigo absolute inset-x-0 top-full z-50 h-[calc(100dvh-100%)] overflow-y-auto border-t border-lavender/25 text-white"
+          className="absolute inset-x-0 top-full z-50 h-[calc(100dvh-100%)] overflow-y-auto border-t border-ink/20 bg-sand text-ink"
         >
           <div className="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-8 lg:grid-cols-[1.4fr_1fr] lg:py-16">
             <nav aria-label="Full navigation menu">
               <p
                 data-drawer-item
-                className="mb-6 font-mono text-xs uppercase tracking-[0.2em] text-lavender"
+                className="mb-6 font-mono text-xs uppercase tracking-[0.2em] text-violet"
               >
                 Navigation
               </p>
-              <ul className="divide-y divide-lavender/20 border-y border-lavender/20">
+              <ul className="divide-y divide-ink/15 border-y border-ink/15">
                 {SITE_CONFIG.navItems.map((item, idx) => {
                   const isActive = location.pathname === item.path;
                   return (
@@ -288,11 +309,11 @@ export function Header({ onOpenChange }: HeaderProps) {
                         onClick={() => setIsOpen(false)}
                         aria-current={isActive ? 'page' : undefined}
                         className={`group flex items-center justify-between py-4 sm:py-5 transition-colors duration-300 ${
-                          isActive ? 'text-lavender' : 'text-white hover:text-lavender'
+                          isActive ? 'text-violet' : 'text-ink hover:text-violet'
                         }`}
                       >
                         <span className="flex items-baseline gap-4 sm:gap-6">
-                          <span className="font-mono text-xs tracking-wider text-lavender/85">
+                          <span className="font-mono text-xs tracking-wider text-violet">
                             {String(idx + 1).padStart(2, '0')}
                           </span>
                           <span className="font-serif text-3xl font-medium tracking-tight sm:text-4xl">
@@ -301,7 +322,7 @@ export function Header({ onOpenChange }: HeaderProps) {
                         </span>
                         <ArrowRight
                           className={`h-5 w-5 transition-transform duration-300 group-hover:translate-x-1 ${
-                            isActive ? 'text-lavender' : 'text-white/70 group-hover:text-lavender'
+                            isActive ? 'text-violet' : 'text-ink/50 group-hover:text-violet'
                           }`}
                           aria-hidden="true"
                         />
@@ -314,39 +335,39 @@ export function Header({ onOpenChange }: HeaderProps) {
 
             <div
               data-drawer-item
-              className="flex flex-col justify-between gap-8 border border-lavender/25 bg-navy p-6 sm:p-8"
+              className="flex flex-col justify-between gap-8 rounded-2xl border border-ink/20 bg-stone p-6 sm:p-8"
             >
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-lavender">
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-violet">
                   Export Desk
                 </p>
-                <h2 className="mt-3 font-serif text-3xl font-medium text-white">
+                <h2 className="mt-3 font-serif text-3xl font-medium text-ink">
                   {SITE_CONFIG.tagline}
                 </h2>
-                <p className="mt-4 text-sm leading-relaxed text-white/85">
+                <p className="mt-4 text-sm leading-relaxed text-ink/85">
                   {SITE_CONFIG.footerIntro}
                 </p>
               </div>
 
-              <div className="space-y-4 border-t border-lavender/20 pt-6 text-sm text-white/90">
+              <div className="space-y-4 border-t border-ink/15 pt-6 text-sm text-ink/90">
                 <div className="flex items-center gap-3">
-                  <Mail className="h-4 w-4 text-lavender" aria-hidden="true" />
+                  <Mail className="h-4 w-4 text-violet" aria-hidden="true" />
                   <a
                     href={`mailto:${SITE_CONFIG.email}`}
-                    className="transition-colors duration-300 hover:text-lavender"
+                    className="transition-colors duration-300 hover:text-violet"
                   >
                     {SITE_CONFIG.email}
                   </a>
                 </div>
                 <div className="flex items-center gap-3">
-                  <MapPin className="h-4 w-4 text-lavender" aria-hidden="true" />
+                  <MapPin className="h-4 w-4 text-violet" aria-hidden="true" />
                   <span>{SITE_CONFIG.origin}</span>
                 </div>
                 <div className="pt-2">
                   <Link
                     to="/contact"
                     onClick={() => setIsOpen(false)}
-                    className="inline-flex items-center gap-2 rounded-sm bg-violet px-3 py-2 text-sm font-semibold text-white transition-colors duration-300 hover:bg-lavender hover:text-navy active:scale-98"
+                    className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] text-sand transition-colors duration-300 hover:bg-violet hover:text-white active:scale-98"
                   >
                     <span>Start an Export Enquiry</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />

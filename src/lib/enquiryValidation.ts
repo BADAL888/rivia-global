@@ -1,4 +1,4 @@
-export type ProductGradeCode = '5-suta' | '6-suta';
+export type ProductGradeCode = '5-suta' | '6-suta' | '6-plus-suta';
 
 export interface EnquiryPayload {
   fullName: string;
@@ -27,6 +27,7 @@ export type ValidationResult =
 export const VALID_PRODUCT_GRADES: readonly ProductGradeCode[] = [
   '5-suta',
   '6-suta',
+  '6-plus-suta',
 ];
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -138,7 +139,7 @@ export function validateEnquiry(input: unknown): ValidationResult {
   }
 
   if (!isGradeCode(preferredGradeRaw)) {
-    errors.preferredGrade = 'Please select 5 Suta or 6 Suta Makhana.';
+    errors.preferredGrade = 'Please select 5 Suta, 6 Suta, or 6+ Suta Makhana.';
   }
 
   if (!requiredQuantity) {

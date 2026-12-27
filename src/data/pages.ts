@@ -18,9 +18,20 @@ export const HOME_DATA = {
       'Premium Indian Makhana, sourced with care and prepared for global markets.',
     primaryCta: { label: 'Explore Our Products', to: '/products' },
     secondaryCta: { label: 'Request a Quote', to: '/contact' },
-    image: '/images/hero-lotus.jpg',
-    imageAlt:
-      'Fresh lotus flower, buds, and green foliage representing Indian Makhana heritage on warm ivory',
+    flowers: {
+      hanging: {
+        src: '/images/flower-hanging.png',
+        alt: 'Hanging purple Euryale ferox blossom with dewdrops',
+      },
+      top: {
+        src: '/images/flower-top.png',
+        alt: 'Blooming purple Euryale ferox flower overhead view',
+      },
+      upright: {
+        src: '/images/flower-upright.png',
+        alt: 'Upright Euryale ferox lotus flower on thorny stem',
+      },
+    },
   },
   intro: {
     eyebrow: 'INDIAN MAKHANA EXPORT',
@@ -41,7 +52,7 @@ export const HOME_DATA = {
         code: '02',
         title: 'Clear Suta Grading',
         description:
-          'Dedicated sorting across 5 Suta and 6 Suta profiles so buyers match kernel size cleanly to their product line.',
+          'Dedicated sorting across 5 Suta, 6 Suta, and 6+ Suta profiles so buyers match kernel size cleanly to their product line.',
       },
       {
         code: '03',
@@ -184,7 +195,7 @@ export const QUALITY_DATA = {
     {
       step: '02',
       title: 'Processing & Hygienic Handling',
-      summary: 'Clean sorting across 5 Suta and 6 Suta profiles.',
+      summary: 'Clean sorting across 5 Suta, 6 Suta, and 6+ Suta profiles.',
       detail:
         'Kernels are sieved and hand inspected in hygienic handling zones to separate dark husk fragments, broken bits, and foreign matter.',
     },
@@ -237,7 +248,7 @@ export const MARKETS_DATA = {
       code: '01',
       title: 'Bulk Supply Capabilities',
       description:
-        'Prepared shipments for importers, wholesalers, and snack processors across 5 Suta and 6 Suta grades, subject to harvest availability.',
+        'Prepared shipments for importers, wholesalers, and snack processors across 5 Suta, 6 Suta, and 6+ Suta grades, subject to harvest availability.',
     },
     {
       code: '02',

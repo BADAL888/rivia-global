@@ -24,11 +24,11 @@ export function Layout({ children }: LayoutProps) {
   }, [pathname, hash]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-royal text-white">
+    <div className="flex min-h-screen flex-col bg-sand text-ink">
       <a
         href="#main-content"
         inert={isDrawerOpen || undefined}
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-sm focus:bg-violet focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-sand"
       >
         Skip to main content
       </a>

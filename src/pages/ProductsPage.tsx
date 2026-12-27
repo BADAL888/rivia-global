@@ -18,9 +18,9 @@ export function ProductsPage() {
 
   useEffect(() => {
     applyPageSeo({
-      title: `Our Products | 5 Suta & 6 Suta Makhana | ${SITE_CONFIG.brandName}`,
+      title: `Our Products | 5 Suta, 6 Suta & 6+ Suta Makhana | ${SITE_CONFIG.brandName}`,
       description:
-        'Explore export grade Indian Makhana (Euryale ferox) from Bihar in 5 Suta and 6 Suta selections for wholesale buyers, importers, and snack brands.',
+        'Explore export grade Indian Makhana (Euryale ferox) from Bihar in 5 Suta, 6 Suta, and 6+ Suta selections for wholesale buyers, importers, and snack brands.',
       path: '/products',
       jsonLd: [
         buildOrganizationJsonLd(),
@@ -45,17 +45,17 @@ export function ProductsPage() {
       <PageHero
         eyebrow="OUR PRODUCTS"
         title="Indian Makhana graded for international B2B trade"
-        subtitle="Cleanly sorted Euryale ferox kernels sourced from Bihar, India across 5 Suta and 6 Suta commercial grades."
+        subtitle="Cleanly sorted Euryale ferox kernels sourced from Bihar, India across 5 Suta, 6 Suta, and 6+ Suta commercial grades."
       />
 
       {/* General Specification Block */}
-      <section className="border-b border-lavender/20 bg-royal py-16 lg:py-20">
+      <section className="border-b border-ink/20 bg-sand py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div data-reveal>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-lavender">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-violet">
               GENERAL SPECIFICATION
             </p>
-            <h2 className="mt-3 font-serif text-3xl font-semibold text-white sm:text-4xl">
+            <h2 className="mt-3 font-serif text-3xl font-semibold text-ink sm:text-4xl">
               Baseline product profile across all grades
             </h2>
           </div>
@@ -68,12 +68,12 @@ export function ProductsPage() {
               <div
                 key={spec.label}
                 data-reveal-item
-                className="border border-lavender/25 bg-navy p-5"
+                className="rounded-xl border border-ink/25 bg-card p-5"
               >
-                <dt className="font-mono text-xs uppercase tracking-[0.16em] text-lavender">
+                <dt className="font-mono text-xs uppercase tracking-[0.16em] text-violet">
                   {spec.label}
                 </dt>
-                <dd className="mt-2 text-sm leading-relaxed text-white/90">
+                <dd className="mt-2 text-sm leading-relaxed text-ink/90">
                   {spec.value}
                 </dd>
               </div>
@@ -83,16 +83,16 @@ export function ProductsPage() {
       </section>
 
       {/* Dedicated Showcase Cards */}
-      <section className="border-b border-lavender/20 bg-royal py-20 lg:py-24">
+      <section className="border-b border-ink/20 bg-sand py-20 lg:py-24">
         <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-8">
           {MAKHANA_GRADES.map((grade) => (
             <article
               key={grade.id}
               id={grade.id}
               data-reveal
-              className="scroll-mt-24 grid overflow-hidden border border-lavender/25 bg-navy lg:grid-cols-[0.95fr_1.05fr]"
+              className="scroll-mt-24 grid overflow-hidden rounded-xl border border-ink/25 bg-card lg:grid-cols-[0.95fr_1.05fr]"
             >
-              <div className="aspect-[4/3] border-b border-lavender/20 bg-indigo lg:aspect-auto lg:border-r lg:border-b-0">
+              <div className="aspect-[4/3] border-b border-ink/20 bg-stone lg:aspect-auto lg:border-r lg:border-b-0">
                 <img
                   src={grade.image}
                   alt={grade.alt}
@@ -104,43 +104,26 @@ export function ProductsPage() {
 
               <div className="flex flex-col justify-between p-6 sm:p-10">
                 <div>
-                  <span className="font-mono text-xs uppercase tracking-[0.2em] text-lavender">
-                    {grade.code}
+                  <span className="font-mono text-xs uppercase tracking-[0.2em] text-violet">
+                    GRADE {grade.code}
                   </span>
-                  <h2 className="mt-2 font-serif text-3xl font-semibold text-white sm:text-4xl">
+                  <h2 className="mt-2 font-serif text-3xl font-semibold text-ink sm:text-4xl">
                     {grade.name}
                   </h2>
-                  <p className="mt-4 text-base leading-relaxed text-white/90">
+                  <p className="mt-4 text-base leading-relaxed text-ink/90">
                     {grade.summary}
                   </p>
-                  <p className="mt-3 text-sm leading-relaxed text-white/80">
+                  <p className="mt-3 text-sm leading-relaxed text-ink/75">
                     {grade.gradeInfo}
                   </p>
 
-                  <div className="mt-6 grid gap-6 border-t border-lavender/20 pt-6 sm:grid-cols-2">
+                  <div className="mt-6 grid gap-6 border-t border-ink/15 pt-6 sm:grid-cols-2">
                     <div>
-                      <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-lavender">
+                      <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-violet">
                         Key Characteristics
                       </h3>
-                      <ul className="mt-3 space-y-2 text-sm text-white/90">
+                      <ul className="mt-3 space-y-2 text-sm text-ink/90">
                         {grade.characteristics.map((item) => (
-                          <li key={item} className="flex items-start gap-2">
-                            <CheckCircle2
-                              className="mt-0.5 h-4 w-4 shrink-0 text-lavender"
-                              aria-hidden="true"
-                            />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div>
-                      <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-lavender">
-                        Commercial Applications
-                      </h3>
-                      <ul className="mt-3 space-y-2 text-sm text-white/90">
-                        {grade.applications.map((item) => (
                           <li key={item} className="flex items-start gap-2">
                             <CheckCircle2
                               className="mt-0.5 h-4 w-4 shrink-0 text-violet"
@@ -151,19 +134,36 @@ export function ProductsPage() {
                         ))}
                       </ul>
                     </div>
+
+                    <div>
+                      <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-violet">
+                        Commercial Applications
+                      </h3>
+                      <ul className="mt-3 space-y-2 text-sm text-ink/90">
+                        {grade.applications.map((item) => (
+                          <li key={item} className="flex items-start gap-2">
+                            <CheckCircle2
+                              className="mt-0.5 h-4 w-4 shrink-0 text-ink/70"
+                              aria-hidden="true"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
                 </div>
 
-                <div className="mt-8 flex flex-col gap-4 border-t border-lavender/20 pt-6 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-xs leading-relaxed text-lavender/85 sm:max-w-sm">
+                <div className="mt-8 flex flex-col gap-4 border-t border-ink/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="text-xs leading-relaxed text-ink/75 sm:max-w-sm">
                     {grade.packagingAvailability}
                   </p>
                   <Link
                     to={`/contact?grade=${grade.id}`}
-                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-sm bg-violet px-3 py-2 text-sm font-medium text-white transition-colors duration-300 hover:bg-lavender hover:text-navy active:scale-98"
+                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-sand transition-colors duration-300 hover:bg-violet hover:text-white active:scale-98"
                   >
                     <span>Request a Quote</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </div>
               </div>
@@ -173,51 +173,51 @@ export function ProductsPage() {
       </section>
 
       {/* Qualitative Grade Comparison Table */}
-      <section className="bg-indigo py-20 lg:py-24">
+      <section className="bg-stone py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div data-reveal>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-lavender">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-violet">
               GRADE COMPARISON
             </p>
-            <h2 className="mt-3 font-serif text-3xl font-semibold text-white sm:text-4xl">
+            <h2 className="mt-3 font-serif text-3xl font-semibold text-ink sm:text-4xl">
               Selecting the right grade for your buyers
             </h2>
-            <p className="mt-3 max-w-[680px] text-sm leading-relaxed text-white/85">
-              Qualitative positioning across our 5 Suta and 6 Suta Makhana grades. Exact lot specifications and packing weights are confirmed directly with buyers upon enquiry.
+            <p className="mt-3 max-w-[680px] text-sm leading-relaxed text-ink/80">
+              Qualitative positioning across our 5 Suta, 6 Suta, and 6+ Suta Makhana grades. Exact lot specifications and packing weights are confirmed directly with buyers upon enquiry.
             </p>
           </div>
 
-          <div data-reveal className="mt-8 overflow-x-auto border border-lavender/25 bg-navy">
+          <div data-reveal className="mt-8 overflow-x-auto rounded-xl border border-ink/25 bg-card">
             <table className="w-full min-w-[640px] border-collapse text-left text-sm">
               <thead>
-                <tr className="bg-gradient-royal border-b border-lavender/25 text-white">
-                  <th className="px-5 py-4 font-mono text-xs uppercase tracking-[0.16em] text-lavender">
+                <tr className="border-b border-ink/20 bg-ink text-sand">
+                  <th className="px-5 py-4 font-mono text-xs uppercase tracking-[0.16em] text-sage">
                     Grade
                   </th>
-                  <th className="px-5 py-4 font-mono text-xs uppercase tracking-[0.16em] text-lavender">
+                  <th className="px-5 py-4 font-mono text-xs uppercase tracking-[0.16em] text-sage">
                     Visual Profile
                   </th>
-                  <th className="px-5 py-4 font-mono text-xs uppercase tracking-[0.16em] text-lavender">
+                  <th className="px-5 py-4 font-mono text-xs uppercase tracking-[0.16em] text-sage">
                     Typical Buyer Fit
                   </th>
-                  <th className="px-5 py-4 font-mono text-xs uppercase tracking-[0.16em] text-lavender">
+                  <th className="px-5 py-4 font-mono text-xs uppercase tracking-[0.16em] text-sage">
                     Packaging Approach
                   </th>
-                  <th className="px-5 py-4 font-mono text-xs uppercase tracking-[0.16em] text-lavender">
+                  <th className="px-5 py-4 font-mono text-xs uppercase tracking-[0.16em] text-sage">
                     Supply Basis
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-lavender/20">
+              <tbody className="divide-y divide-ink/15">
                 {GRADE_COMPARISON_ROWS.map((row) => (
-                  <tr key={row.gradeId} className="bg-navy even:bg-indigo/50">
-                    <td className="px-5 py-4 font-serif text-lg font-semibold text-white">
+                  <tr key={row.gradeId} className="bg-card even:bg-sand/60">
+                    <td className="px-5 py-4 font-serif text-lg font-semibold text-ink">
                       {row.gradeName}
                     </td>
-                    <td className="px-5 py-4 text-white/90">{row.visualProfile}</td>
-                    <td className="px-5 py-4 text-white/90">{row.typicalBuyerFit}</td>
-                    <td className="px-5 py-4 text-white/90">{row.packagingApproach}</td>
-                    <td className="px-5 py-4 text-white/90">{row.supplyBasis}</td>
+                    <td className="px-5 py-4 text-ink/90">{row.visualProfile}</td>
+                    <td className="px-5 py-4 text-ink/90">{row.typicalBuyerFit}</td>
+                    <td className="px-5 py-4 text-ink/90">{row.packagingApproach}</td>
+                    <td className="px-5 py-4 text-ink/90">{row.supplyBasis}</td>
                   </tr>
                 ))}
               </tbody>

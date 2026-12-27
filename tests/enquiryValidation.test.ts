@@ -17,13 +17,22 @@ const validPayload = {
 };
 
 describe('validateEnquiry', () => {
-  it('accepts a valid 10-field B2B enquiry', () => {
+  it('accepts valid 10-field B2B enquiry including 6-plus-suta', () => {
     const result = validateEnquiry(validPayload);
     expect(result.ok).toBe(true);
     if (result.ok) {
       expect(result.data.fullName).toBe('Aarav Mehta');
       expect(result.data.preferredGrade).toBe('6-suta');
       expect(result.data.destinationPort).toBe('Felixstowe');
+    }
+
+    const plusResult = validateEnquiry({
+      ...validPayload,
+      preferredGrade: '6-plus-suta',
+    });
+    expect(plusResult.ok).toBe(true);
+    if (plusResult.ok) {
+      expect(plusResult.data.preferredGrade).toBe('6-plus-suta');
     }
   });
 

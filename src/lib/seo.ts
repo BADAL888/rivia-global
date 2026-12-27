@@ -67,7 +67,7 @@ export function applyPageSeo(meta: PageSeoMeta): void {
 
   const normalizedPath = meta.path.startsWith('/') ? meta.path : `/${meta.path}`;
   const canonicalUrl = `${SITE_CONFIG.siteUrl}${normalizedPath === '/' ? '/' : normalizedPath}`;
-  const ogImageUrl = meta.image ?? `${SITE_CONFIG.siteUrl}/images/hero-lotus.jpg`;
+  const ogImageUrl = meta.image ?? `${SITE_CONFIG.siteUrl}/images/bihar-sourcing.jpg`;
 
   document.title = meta.title;
   upsertMeta('name', 'description', meta.description);

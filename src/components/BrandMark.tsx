@@ -7,7 +7,7 @@ export function BrandMark({ className = 'h-6 w-6' }: BrandMarkProps) {
     <svg viewBox="0 0 36 36" className={className} fill="none" aria-hidden="true">
       <path
         d="M18 6C14 11.5 12.5 17 12.5 21.5C12.5 25.6421 14.9624 29 18 29C21.0376 29 23.5 25.6421 23.5 21.5C23.5 17 22 11.5 18 6Z"
-        stroke="#FFFFFF"
+        stroke="#F3EFE6"
         strokeWidth="1.6"
       />
       <path
@@ -22,7 +22,7 @@ export function BrandMark({ className = 'h-6 w-6' }: BrandMarkProps) {
         strokeWidth="1.6"
         strokeLinecap="round"
       />
-      <circle cx="18" cy="21" r="2.2" fill="#B9A2EF" />
+      <circle cx="18" cy="21" r="2.2" fill="#D8DF9C" />
     </svg>
   );
 }

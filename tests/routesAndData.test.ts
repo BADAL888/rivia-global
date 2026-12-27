@@ -45,9 +45,10 @@ function renderAt(route: string): void {
 }
 
 describe('normalizeGradeParam', () => {
-  it('accepts valid 5-suta and 6-suta query values', () => {
+  it('accepts valid 5-suta, 6-suta, and 6-plus-suta query values', () => {
     expect(normalizeGradeParam('5-suta')).toBe('5-suta');
     expect(normalizeGradeParam(' 6-SUTA ')).toBe('6-suta');
+    expect(normalizeGradeParam(' 6-PLUS-SUTA ')).toBe('6-plus-suta');
   });
 
   it('rejects null, 7-suta, 8-suta, or arbitrary query strings back to empty string', () => {
@@ -63,7 +64,7 @@ describe('routes and UI interactions', () => {
   it.each([
     ['/', 'Rooted in India.'],
     ['/about', 'Grounded in Bihar heritage'],
-    ['/products', '5 Suta Makhana'],
+    ['/products', '6+ Suta Makhana'],
     ['/quality', 'Disciplined care from pond harvest'],
     ['/markets', 'Prepared for international importers'],
     ['/contact', 'Start a direct export conversation'],
@@ -78,6 +79,12 @@ describe('routes and UI interactions', () => {
     renderAt('/contact?grade=5-suta');
     const selectValid = container.querySelector<HTMLSelectElement>('#preferredGrade');
     expect(selectValid?.value).toBe('5-suta');
+  });
+
+  it('prefills Preferred Product Grade from /contact?grade=6-plus-suta', () => {
+    renderAt('/contact?grade=6-plus-suta');
+    const selectPlus = container.querySelector<HTMLSelectElement>('#preferredGrade');
+    expect(selectPlus?.value).toBe('6-plus-suta');
   });
 
   it('rejects removed or invalid grade query param back to empty string', () => {
@@ -254,7 +261,7 @@ describe('data integrity, non-fabrication, and static assets', () => {
       expect(serialized).not.toMatch(pattern);
     }
 
-    expect(MAKHANA_GRADES.map((g) => g.id)).toEqual(['5-suta', '6-suta']);
+    expect(MAKHANA_GRADES.map((g) => g.id)).toEqual(['5-suta', '6-suta', '6-plus-suta']);
   });
 
   it('ensures sitemap.xml covers all 6 core routes and /privacy', () => {
@@ -268,7 +275,9 @@ describe('data integrity, non-fabrication, and static assets', () => {
 
   it('ensures all image assets referenced in src/data exist in public/images', () => {
     const imagePaths = [
-      HOME_DATA.hero.image,
+      HOME_DATA.hero.flowers.hanging.src,
+      HOME_DATA.hero.flowers.top.src,
+      HOME_DATA.hero.flowers.upright.src,
       HOME_DATA.heritageStory.image,
       HOME_DATA.qualityPreview.image,
       HOME_DATA.exportPreview.image,
