@@ -76,16 +76,6 @@ export function validateEnquiry(input: unknown): ValidationResult {
     };
   }
 
-  if (typeof raw.submittedAfterMs === 'number') {
-    if (!Number.isFinite(raw.submittedAfterMs) || raw.submittedAfterMs < 1200) {
-      return {
-        ok: false,
-        errors: { form: 'Please take a moment to review your enquiry before submitting.' },
-        message: 'Please take a moment to review your enquiry before submitting.',
-      };
-    }
-  }
-
   const errors: ValidationErrorMap = {};
 
   const fullName = cleanString(raw.fullName);
@@ -163,6 +153,16 @@ export function validateEnquiry(input: unknown): ValidationResult {
       errors,
       message: 'Please review the highlighted fields and try again.',
     };
+  }
+
+  if (typeof raw.submittedAfterMs === 'number') {
+    if (!Number.isFinite(raw.submittedAfterMs) || raw.submittedAfterMs < 1200) {
+      return {
+        ok: false,
+        errors: { form: 'Please take a moment to review your enquiry before submitting.' },
+        message: 'Please take a moment to review your enquiry before submitting.',
+      };
+    }
   }
 
   return {

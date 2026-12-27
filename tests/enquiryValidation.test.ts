@@ -68,6 +68,15 @@ describe('validateEnquiry', () => {
       submittedAfterMs: 400,
     });
     expect(fastResult.ok).toBe(false);
+
+    const fastEmptyResult = validateEnquiry({
+      fullName: '',
+      submittedAfterMs: 100,
+    });
+    expect(fastEmptyResult.ok).toBe(false);
+    if (!fastEmptyResult.ok) {
+      expect(fastEmptyResult.errors.fullName).toBe('Full name is required.');
+    }
   });
 
   it('rejects oversized fields and non-object inputs', () => {
