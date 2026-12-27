@@ -514,6 +514,34 @@ p { text-wrap: pretty; }
 }
 .pillar-item svg { flex-shrink: 0; color: var(--purple); }
 
+.work-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+.work-card {
+  background-color: var(--ivory);
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  overflow: hidden;
+  padding: 8px;
+}
+.work-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.work-card figcaption {
+  padding: 8px 4px 4px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
 .markets-tags {
   display: flex;
   flex-wrap: wrap;
@@ -758,6 +786,7 @@ p { text-wrap: pretty; }
   .num { font-size: clamp(52px, 14vw, 80px); margin-bottom: 12px; }
   .card, .grade-card, .specs-panel { padding: 16px; }
   .specs-grid { grid-template-columns: 1fr; }
+  .work-gallery { grid-template-columns: 1fr; }
   .form-grid { grid-template-columns: 1fr; }
   .field input,
   .field select,
@@ -1007,6 +1036,21 @@ p { text-wrap: pretty; }
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="9" r="7"/><path d="M6 9.2l2 2 4-4.2"/></svg>
           <span>Consistent product specifications and documentation</span>
         </div>
+      </div>
+
+      <div class="work-gallery reveal d3">
+        <figure class="work-card">
+          <img src="assets/work-pond-harvest.jpg" alt="Freshly harvested Euryale ferox pods and black seeds held above a Bihar water lily pond" loading="lazy">
+          <figcaption>Pond Harvest · Bihar</figcaption>
+        </figure>
+        <figure class="work-card">
+          <img src="assets/work-popped-basket.jpg" alt="Handful of freshly popped makhana over a woven bamboo sorting basket" loading="lazy">
+          <figcaption>Traditional Sorting</figcaption>
+        </figure>
+        <figure class="work-card">
+          <img src="assets/work-popped-hand.jpg" alt="Hand inspected popped white makhana kernels ready for grading" loading="lazy">
+          <figcaption>Hand Graded Output</figcaption>
+        </figure>
       </div>
 
       <p class="section__copy reveal d3" style="font-weight: 500; color: var(--ink);">Our commitment is to deliver quality, transparency and confidence with every order.</p>
