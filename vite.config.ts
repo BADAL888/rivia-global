@@ -12,7 +12,11 @@ const baseSecurityHeaders = {
   'Cross-Origin-Resource-Policy': 'same-origin',
 };
 
+const rawBase = process.env.VITE_BASE_PATH?.trim() || '/';
+const normalizedBase = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+
 export default defineConfig({
+  base: normalizedBase,
   plugins: [react(), tailwindcss()],
   server: {
     headers: {

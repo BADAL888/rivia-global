@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ArrowRight } from 'lucide-react';
 import { SITE_CONFIG } from '../data/site';
 import { prefersReducedMotion } from '../lib/gsap';
+import { assetUrl } from '../lib/asset';
 
 interface CtaBannerProps {
   eyebrow?: string;
@@ -57,14 +58,14 @@ export function CtaBanner({
     >
       <img
         data-cta-flower
-        src="/images/flower-star.png"
+        src={assetUrl('/images/flower-star.png')}
         alt=""
         aria-hidden="true"
         className="pointer-events-none absolute -top-10 -left-10 hidden w-44 opacity-80 select-none lg:block"
       />
       <img
         data-cta-flower
-        src="/images/flower-profile.png"
+        src={assetUrl('/images/flower-profile.png')}
         alt=""
         aria-hidden="true"
         className="pointer-events-none absolute -right-10 -bottom-6 hidden w-48 opacity-85 select-none md:block lg:w-56"

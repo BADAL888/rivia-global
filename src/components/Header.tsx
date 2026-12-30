@@ -6,6 +6,7 @@ import { BrandMark } from './BrandMark';
 import { MAKHANA_GRADES } from '../data/products';
 import { SITE_CONFIG } from '../data/site';
 import { prefersReducedMotion } from '../lib/gsap';
+import { assetUrl } from '../lib/asset';
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -296,7 +297,7 @@ export function Header({ onOpenChange }: HeaderProps) {
           {/* Subtle botanical framing inside full-screen menu */}
           <div className="pointer-events-none absolute -bottom-10 -right-10 hidden w-64 -scale-x-100 opacity-30 select-none md:block lg:w-80">
             <img
-              src="/images/flower-upright.png"
+              src={assetUrl('/images/flower-upright.png')}
               alt=""
               aria-hidden="true"
               className="h-auto w-full"
@@ -304,7 +305,7 @@ export function Header({ onOpenChange }: HeaderProps) {
           </div>
           <div className="pointer-events-none absolute -top-6 -right-8 hidden w-48 -scale-x-100 opacity-25 select-none lg:block">
             <img
-              src="/images/flower-hanging.png"
+              src={assetUrl('/images/flower-hanging.png')}
               alt=""
               aria-hidden="true"
               className="h-auto w-full"

@@ -8,6 +8,7 @@ import { MAKHANA_GRADES } from '../data/products';
 import { SITE_CONFIG } from '../data/site';
 import { useGsapReveal } from '../lib/gsap';
 import { applyPageSeo } from '../lib/seo';
+import { assetUrl } from '../lib/asset';
 
 export function MarketsPage() {
   const pageRef = useRef<HTMLDivElement | null>(null);
@@ -60,7 +61,7 @@ export function MarketsPage() {
 
           <div data-reveal className="aspect-[4/3] overflow-hidden rounded-xl border border-ink/20 bg-stone">
             <img
-              src={MARKETS_DATA.intro.image}
+              src={assetUrl(MARKETS_DATA.intro.image)}
               alt={MARKETS_DATA.intro.imageAlt}
               loading="lazy"
               decoding="async"

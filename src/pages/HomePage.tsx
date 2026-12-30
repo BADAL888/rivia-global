@@ -9,6 +9,7 @@ import { MAKHANA_GRADES } from '../data/products';
 import { SITE_CONFIG } from '../data/site';
 import { prefersReducedMotion, useGsapReveal } from '../lib/gsap';
 import { applyPageSeo } from '../lib/seo';
+import { assetUrl } from '../lib/asset';
 
 function formatBiharTime(): string {
   try {
@@ -88,7 +89,7 @@ export function HomePage() {
           <img
             data-air-flower
             data-air-origin="50% 0%"
-            src={HOME_DATA.hero.flowers.hanging.src}
+            src={assetUrl(HOME_DATA.hero.flowers.hanging.src)}
             alt={HOME_DATA.hero.flowers.hanging.alt}
             className="h-auto w-full"
           />
@@ -98,7 +99,7 @@ export function HomePage() {
         <div className="pointer-events-none absolute -top-10 left-[22%] hidden w-28 rotate-12 select-none opacity-80 md:block lg:w-36">
           <img
             data-air-flower
-            src={HOME_DATA.hero.flowers.star.src}
+            src={assetUrl(HOME_DATA.hero.flowers.star.src)}
             alt=""
             aria-hidden="true"
             className="h-auto w-full"
@@ -109,7 +110,7 @@ export function HomePage() {
         <div className="pointer-events-none absolute -top-12 right-[18%] hidden w-36 rotate-12 select-none opacity-80 sm:block lg:right-[22%] lg:w-44">
           <img
             data-air-flower
-            src={HOME_DATA.hero.flowers.top.src}
+            src={assetUrl(HOME_DATA.hero.flowers.top.src)}
             alt=""
             aria-hidden="true"
             className="h-auto w-full"
@@ -121,7 +122,7 @@ export function HomePage() {
           <img
             data-air-flower
             data-air-origin="50% 100%"
-            src={HOME_DATA.hero.flowers.profile.src}
+            src={assetUrl(HOME_DATA.hero.flowers.profile.src)}
             alt={HOME_DATA.hero.flowers.profile.alt}
             className="h-auto w-full"
           />
@@ -131,7 +132,7 @@ export function HomePage() {
         <div className="pointer-events-none absolute -bottom-12 left-[24%] hidden w-36 -rotate-[15deg] select-none opacity-75 lg:block">
           <img
             data-air-flower
-            src={HOME_DATA.hero.flowers.top.src}
+            src={assetUrl(HOME_DATA.hero.flowers.top.src)}
             alt=""
             aria-hidden="true"
             className="h-auto w-full"
@@ -142,7 +143,7 @@ export function HomePage() {
         <div className="pointer-events-none absolute top-1/2 -left-16 hidden w-44 -translate-y-1/2 -rotate-12 select-none opacity-85 xl:block xl:w-52">
           <img
             data-air-flower
-            src={HOME_DATA.hero.flowers.bloom.src}
+            src={assetUrl(HOME_DATA.hero.flowers.bloom.src)}
             alt={HOME_DATA.hero.flowers.bloom.alt}
             className="h-auto w-full"
           />
@@ -152,7 +153,7 @@ export function HomePage() {
         <div className="pointer-events-none absolute top-20 -right-14 hidden w-36 select-none opacity-85 sm:block md:-right-10 md:w-44 lg:top-24 lg:right-6 lg:w-56">
           <img
             data-air-flower
-            src={HOME_DATA.hero.flowers.star.src}
+            src={assetUrl(HOME_DATA.hero.flowers.star.src)}
             alt={HOME_DATA.hero.flowers.star.alt}
             className="h-auto w-full"
           />
@@ -162,7 +163,7 @@ export function HomePage() {
         <div className="pointer-events-none absolute top-[46%] -right-14 hidden w-36 -translate-y-1/2 -scale-x-100 rotate-[16deg] select-none opacity-80 xl:block xl:w-48">
           <img
             data-air-flower
-            src={HOME_DATA.hero.flowers.bloom.src}
+            src={assetUrl(HOME_DATA.hero.flowers.bloom.src)}
             alt=""
             aria-hidden="true"
             className="h-auto w-full"
@@ -174,7 +175,7 @@ export function HomePage() {
           <img
             data-air-flower
             data-air-origin="50% 100%"
-            src={HOME_DATA.hero.flowers.upright.src}
+            src={assetUrl(HOME_DATA.hero.flowers.upright.src)}
             alt=""
             aria-hidden="true"
             className="h-auto w-full"
@@ -185,7 +186,7 @@ export function HomePage() {
         <div className="pointer-events-none absolute -right-8 bottom-1 w-28 select-none opacity-85 sm:-right-8 sm:bottom-4 sm:w-44 md:w-52 lg:right-4 lg:w-72">
           <img
             data-air-flower
-            src={HOME_DATA.hero.flowers.top.src}
+            src={assetUrl(HOME_DATA.hero.flowers.top.src)}
             alt={HOME_DATA.hero.flowers.top.alt}
             className="h-auto w-full"
           />
@@ -265,7 +266,7 @@ export function HomePage() {
       {/* Full-Bleed Bihar Wetlands Band matching reference center landscape */}
       <section className="relative h-[320px] overflow-hidden border-b border-ink/20 bg-ink sm:h-[400px] lg:h-[460px]">
         <img
-          src={HOME_DATA.heritageStory.image}
+          src={assetUrl(HOME_DATA.heritageStory.image)}
           alt={HOME_DATA.heritageStory.imageAlt}
           loading="eager"
           decoding="async"
@@ -310,7 +311,7 @@ export function HomePage() {
             {/* Bloom drifting behind top-left Card 01 */}
             <img
               data-air-flower
-              src={HOME_DATA.hero.flowers.bloom.src}
+              src={assetUrl(HOME_DATA.hero.flowers.bloom.src)}
               alt=""
               aria-hidden="true"
               decoding="async"
@@ -321,7 +322,7 @@ export function HomePage() {
             <img
               data-air-flower
               data-air-origin="50% 100%"
-              src={HOME_DATA.hero.flowers.upright.src}
+              src={assetUrl(HOME_DATA.hero.flowers.upright.src)}
               alt={HOME_DATA.hero.flowers.upright.alt}
               decoding="async"
               className="pointer-events-none absolute -top-24 -right-10 z-0 hidden w-72 select-none opacity-90 lg:block xl:-right-12 xl:w-80"
@@ -330,7 +331,7 @@ export function HomePage() {
             {/* Star blossom peeking behind bottom-right of Card 03 */}
             <img
               data-air-flower
-              src={HOME_DATA.hero.flowers.star.src}
+              src={assetUrl(HOME_DATA.hero.flowers.star.src)}
               alt=""
               aria-hidden="true"
               decoding="async"
@@ -357,7 +358,7 @@ export function HomePage() {
 
                   <div className="aspect-[4/3] overflow-hidden rounded-t-xl border-b border-ink/20 bg-stone">
                     <img
-                      src={grade.image}
+                      src={assetUrl(grade.image)}
                       alt={grade.alt}
                       loading="lazy"
                       decoding="async"
@@ -464,7 +465,7 @@ export function HomePage() {
         <img
           data-air-flower
           data-air-origin="50% 100%"
-          src={HOME_DATA.hero.flowers.profile.src}
+          src={assetUrl(HOME_DATA.hero.flowers.profile.src)}
           alt=""
           aria-hidden="true"
           decoding="async"
@@ -482,7 +483,7 @@ export function HomePage() {
           <div data-reveal className="mt-12 grid gap-8 lg:grid-cols-[1.35fr_0.65fr] lg:items-end">
             <div className="aspect-video overflow-hidden rounded-xl border border-ink/25 bg-stone">
               <img
-                src={HOME_DATA.heritageStory.image}
+                src={assetUrl(HOME_DATA.heritageStory.image)}
                 alt={HOME_DATA.heritageStory.imageAlt}
                 loading="lazy"
                 decoding="async"
@@ -541,7 +542,7 @@ export function HomePage() {
 
                 <div className="aspect-[4/5] overflow-hidden rounded-t-xl border-b border-ink/20 bg-sand">
                   <img
-                    src={item.image}
+                    src={assetUrl(item.image)}
                     alt={item.alt}
                     loading="lazy"
                     decoding="async"
@@ -571,7 +572,7 @@ export function HomePage() {
           <article data-reveal className="flex flex-col rounded-xl border border-ink/25 bg-card">
             <div className="aspect-[4/3] overflow-hidden rounded-t-xl border-b border-ink/20 bg-stone">
               <img
-                src={HOME_DATA.qualityPreview.image}
+                src={assetUrl(HOME_DATA.qualityPreview.image)}
                 alt={HOME_DATA.qualityPreview.imageAlt}
                 loading="lazy"
                 decoding="async"
@@ -613,7 +614,7 @@ export function HomePage() {
           <article data-reveal className="flex flex-col rounded-xl border border-ink/25 bg-card">
             <div className="aspect-[4/3] overflow-hidden rounded-t-xl border-b border-ink/20 bg-stone">
               <img
-                src={HOME_DATA.exportPreview.image}
+                src={assetUrl(HOME_DATA.exportPreview.image)}
                 alt={HOME_DATA.exportPreview.imageAlt}
                 loading="lazy"
                 decoding="async"

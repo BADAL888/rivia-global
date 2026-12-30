@@ -1,3 +1,4 @@
+import { assetUrl } from '../lib/asset';
 interface BrandMarkProps {
   className?: string;
   variant?: 'full' | 'mark';
@@ -14,7 +15,7 @@ export function BrandMark({
 
   return (
     <img
-      src={src}
+      src={assetUrl(src)}
       alt={alt}
       decoding="async"
       className={`${className} object-contain mix-blend-multiply select-none`}

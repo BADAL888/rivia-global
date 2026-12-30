@@ -5,6 +5,7 @@ import { QUALITY_DATA } from '../data/pages';
 import { SITE_CONFIG } from '../data/site';
 import { useGsapReveal } from '../lib/gsap';
 import { applyPageSeo } from '../lib/seo';
+import { assetUrl } from '../lib/asset';
 
 export function QualityPage() {
   const pageRef = useRef<HTMLDivElement | null>(null);
@@ -67,7 +68,7 @@ export function QualityPage() {
           </div>
           <div data-reveal className="aspect-[4/3] overflow-hidden rounded-xl border border-ink/25 bg-card">
             <img
-              src={QUALITY_DATA.intro.image}
+              src={assetUrl(QUALITY_DATA.intro.image)}
               alt={QUALITY_DATA.intro.imageAlt}
               loading="lazy"
               decoding="async"

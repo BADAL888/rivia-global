@@ -6,6 +6,7 @@ import { ABOUT_DATA } from '../data/pages';
 import { SITE_CONFIG } from '../data/site';
 import { useGsapReveal } from '../lib/gsap';
 import { applyPageSeo } from '../lib/seo';
+import { assetUrl } from '../lib/asset';
 
 export function AboutPage() {
   const pageRef = useRef<HTMLDivElement | null>(null);
@@ -67,7 +68,7 @@ export function AboutPage() {
           </div>
           <div data-reveal className="aspect-video overflow-hidden rounded-xl border border-ink/25 bg-card">
             <img
-              src={ABOUT_DATA.legacy.image}
+              src={assetUrl(ABOUT_DATA.legacy.image)}
               alt={ABOUT_DATA.legacy.imageAlt}
               loading="lazy"
               decoding="async"

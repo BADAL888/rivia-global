@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { prefersReducedMotion } from '../lib/gsap';
+import { assetUrl } from '../lib/asset';
 
 export type FloralLayout =
   | 'about'
@@ -428,7 +429,7 @@ export function PageHero({
             <img
               data-hero-flower
               data-air-origin={flower.airOrigin}
-              src={flower.src}
+              src={assetUrl(flower.src)}
               alt=""
               aria-hidden="true"
               className="h-auto w-full"
@@ -478,7 +479,7 @@ export function PageHero({
       <div className="pointer-events-none absolute -top-10 -right-12 hidden w-56 opacity-80 select-none md:block lg:w-72">
         <img
           data-hero-flower
-          src="/images/flower-top.png"
+          src={assetUrl('/images/flower-top.png')}
           alt=""
           aria-hidden="true"
           className="h-auto w-full"
@@ -487,7 +488,7 @@ export function PageHero({
       <div className="pointer-events-none absolute -right-8 -bottom-8 w-32 opacity-80 select-none md:right-36 md:-bottom-10 md:w-44 lg:right-48 lg:w-52">
         <img
           data-hero-flower
-          src="/images/flower-bloom.png"
+          src={assetUrl('/images/flower-bloom.png')}
           alt=""
           aria-hidden="true"
           className="h-auto w-full"
@@ -496,7 +497,7 @@ export function PageHero({
       <div className="pointer-events-none absolute top-1/2 -right-12 hidden w-44 -translate-y-1/2 opacity-75 select-none xl:block">
         <img
           data-hero-flower
-          src="/images/flower-star.png"
+          src={assetUrl('/images/flower-star.png')}
           alt=""
           aria-hidden="true"
           className="h-auto w-full"

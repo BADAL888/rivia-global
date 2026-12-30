@@ -11,6 +11,7 @@ import {
 import { SITE_CONFIG } from '../data/site';
 import { useGsapReveal } from '../lib/gsap';
 import { applyPageSeo, buildOrganizationJsonLd } from '../lib/seo';
+import { assetUrl } from '../lib/asset';
 
 export function ProductsPage() {
   const pageRef = useRef<HTMLDivElement | null>(null);
@@ -95,7 +96,7 @@ export function ProductsPage() {
             >
               <div className="aspect-[4/3] border-b border-ink/20 bg-stone lg:aspect-auto lg:border-r lg:border-b-0">
                 <img
-                  src={grade.image}
+                  src={assetUrl(grade.image)}
                   alt={grade.alt}
                   loading="lazy"
                   decoding="async"
