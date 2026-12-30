@@ -46,6 +46,7 @@ export function ProductsPage() {
         eyebrow="OUR PRODUCTS"
         title="Indian Makhana graded for international B2B trade"
         subtitle="Cleanly sorted Euryale ferox kernels sourced from Bihar, India across 5 Suta, 6 Suta, and 6+ Suta commercial grades."
+        floralLayout="products"
       />
 
       {/* General Specification Block */}

@@ -40,7 +40,7 @@ function upsertJsonLd(payload?: Record<string, unknown> | Array<Record<string, u
   const script = document.createElement('script');
   script.setAttribute('type', 'application/ld+json');
   script.setAttribute('data-rivia-seo', 'true');
-  script.textContent = JSON.stringify(payload);
+  script.textContent = JSON.stringify(payload).replace(/</g, '\\u003c');
   document.head.appendChild(script);
 }
 

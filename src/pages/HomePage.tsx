@@ -59,13 +59,12 @@ export function HomePage() {
         const origin = flower.dataset.airOrigin ?? '50% 50%';
         const dir = idx % 2 === 0 ? 1 : -1;
         gsap.to(flower, {
-          rotation: dir * (2.2 + (idx % 3) * 0.6),
-          x: dir * (4 + (idx % 3) * 1.5),
-          y: -dir * (3 + (idx % 2) * 3),
-          scale: 1 + (idx % 2) * 0.018,
+          rotation: dir * 1.4,
+          x: dir * 2.5,
+          y: -dir * 2.5,
           transformOrigin: origin,
-          duration: 5.2 + (idx % 4) * 0.65,
-          delay: (idx % 3) * 0.35,
+          duration: 6.2 + (idx % 4) * 0.75,
+          delay: (idx % 3) * 0.3,
           repeat: -1,
           yoyo: true,
           ease: 'sine.inOut',
@@ -83,51 +82,143 @@ export function HomePage() {
   return (
     <div ref={pageRef}>
       {/* Botanical Soft Sand Hero with Layered Euryale ferox Cutouts */}
-      <section className="relative min-h-[560px] overflow-hidden border-b border-ink/20 bg-sand lg:min-h-[650px]">
+      <section className="relative min-h-[540px] overflow-hidden border-b border-ink/20 bg-sand sm:min-h-[580px] lg:min-h-[650px]">
         {/* Hanging Euryale ferox blossom top-left */}
-        <img
-          data-air-flower
-          data-air-origin="50% 0%"
-          src={HOME_DATA.hero.flowers.hanging.src}
-          alt={HOME_DATA.hero.flowers.hanging.alt}
-          className="pointer-events-none absolute -top-2 -left-6 w-36 select-none opacity-90 sm:-left-6 sm:w-64 lg:left-2 lg:w-80"
-        />
+        <div className="pointer-events-none absolute -top-2 -left-6 w-32 select-none opacity-90 sm:-left-8 sm:w-48 md:w-56 lg:left-2 lg:w-80">
+          <img
+            data-air-flower
+            data-air-origin="50% 0%"
+            src={HOME_DATA.hero.flowers.hanging.src}
+            alt={HOME_DATA.hero.flowers.hanging.alt}
+            className="h-auto w-full"
+          />
+        </div>
+
+        {/* Upper-left-center spiky star blossom */}
+        <div className="pointer-events-none absolute -top-10 left-[22%] hidden w-28 rotate-12 select-none opacity-80 md:block lg:w-36">
+          <img
+            data-air-flower
+            src={HOME_DATA.hero.flowers.star.src}
+            alt=""
+            aria-hidden="true"
+            className="h-auto w-full"
+          />
+        </div>
+
+        {/* Top-right overhead bloom peeking past top edge */}
+        <div className="pointer-events-none absolute -top-12 right-[18%] hidden w-36 rotate-12 select-none opacity-80 sm:block lg:right-[22%] lg:w-44">
+          <img
+            data-air-flower
+            src={HOME_DATA.hero.flowers.top.src}
+            alt=""
+            aria-hidden="true"
+            className="h-auto w-full"
+          />
+        </div>
 
         {/* Upright side-profile thorny bloom rising at bottom-left */}
-        <img
-          data-air-flower
-          data-air-origin="50% 100%"
-          src={HOME_DATA.hero.flowers.profile.src}
-          alt={HOME_DATA.hero.flowers.profile.alt}
-          className="pointer-events-none absolute -bottom-3 -left-8 w-32 select-none opacity-88 sm:-left-6 sm:bottom-0 sm:w-52 lg:left-4 lg:w-64"
-        />
+        <div className="pointer-events-none absolute -bottom-3 -left-8 w-28 select-none opacity-88 sm:-left-6 sm:bottom-0 sm:w-40 md:w-48 lg:left-4 lg:w-64">
+          <img
+            data-air-flower
+            data-air-origin="50% 100%"
+            src={HOME_DATA.hero.flowers.profile.src}
+            alt={HOME_DATA.hero.flowers.profile.alt}
+            className="h-auto w-full"
+          />
+        </div>
+
+        {/* Lower-left-center bloom tucked along bottom edge */}
+        <div className="pointer-events-none absolute -bottom-12 left-[24%] hidden w-36 -rotate-[15deg] select-none opacity-75 lg:block">
+          <img
+            data-air-flower
+            src={HOME_DATA.hero.flowers.top.src}
+            alt=""
+            aria-hidden="true"
+            className="h-auto w-full"
+          />
+        </div>
 
         {/* Mid-left three-quarter bloom accent on wide screens */}
-        <img
-          data-air-flower
-          src={HOME_DATA.hero.flowers.bloom.src}
-          alt={HOME_DATA.hero.flowers.bloom.alt}
-          className="pointer-events-none absolute top-1/2 -left-16 hidden w-44 -translate-y-1/2 select-none opacity-85 xl:block xl:w-52"
-        />
+        <div className="pointer-events-none absolute top-1/2 -left-16 hidden w-44 -translate-y-1/2 -rotate-12 select-none opacity-85 xl:block xl:w-52">
+          <img
+            data-air-flower
+            src={HOME_DATA.hero.flowers.bloom.src}
+            alt={HOME_DATA.hero.flowers.bloom.alt}
+            className="h-auto w-full"
+          />
+        </div>
 
         {/* Symmetrical spiky star blossom upper-right */}
-        <img
-          data-air-flower
-          src={HOME_DATA.hero.flowers.star.src}
-          alt={HOME_DATA.hero.flowers.star.alt}
-          className="pointer-events-none absolute top-20 -right-12 hidden w-44 select-none opacity-85 sm:block lg:top-24 lg:right-6 lg:w-56"
-        />
+        <div className="pointer-events-none absolute top-20 -right-14 hidden w-36 select-none opacity-85 sm:block md:-right-10 md:w-44 lg:top-24 lg:right-6 lg:w-56">
+          <img
+            data-air-flower
+            src={HOME_DATA.hero.flowers.star.src}
+            alt={HOME_DATA.hero.flowers.star.alt}
+            className="h-auto w-full"
+          />
+        </div>
+
+        {/* Mid-right mirrored three-quarter bloom */}
+        <div className="pointer-events-none absolute top-[46%] -right-14 hidden w-36 -translate-y-1/2 -scale-x-100 rotate-[16deg] select-none opacity-80 xl:block xl:w-48">
+          <img
+            data-air-flower
+            src={HOME_DATA.hero.flowers.bloom.src}
+            alt=""
+            aria-hidden="true"
+            className="h-auto w-full"
+          />
+        </div>
+
+        {/* Lower-right-center upright bloom peeking from bottom edge */}
+        <div className="pointer-events-none absolute -bottom-10 right-[22%] hidden w-32 -scale-x-100 -rotate-6 select-none opacity-80 md:block lg:w-40">
+          <img
+            data-air-flower
+            data-air-origin="50% 100%"
+            src={HOME_DATA.hero.flowers.upright.src}
+            alt=""
+            aria-hidden="true"
+            className="h-auto w-full"
+          />
+        </div>
 
         {/* Overhead blossom tucked bottom-right */}
-        <img
-          data-air-flower
-          src={HOME_DATA.hero.flowers.top.src}
-          alt={HOME_DATA.hero.flowers.top.alt}
-          className="pointer-events-none absolute -right-8 bottom-1 w-32 select-none opacity-85 sm:-right-8 sm:bottom-4 sm:w-60 lg:right-4 lg:w-72"
-        />
+        <div className="pointer-events-none absolute -right-8 bottom-1 w-28 select-none opacity-85 sm:-right-8 sm:bottom-4 sm:w-44 md:w-52 lg:right-4 lg:w-72">
+          <img
+            data-air-flower
+            src={HOME_DATA.hero.flowers.top.src}
+            alt={HOME_DATA.hero.flowers.top.alt}
+            className="h-auto w-full"
+          />
+        </div>
+
+        {/* Delicate floating petals scattered between hero flowers */}
+        {[
+          { className: 'top-[15%] left-[19%] h-5 w-3 rotate-[22deg] opacity-75', fill: '#B9A2EF' },
+          { className: 'top-[17%] right-[21%] h-4 w-2.5 -rotate-[30deg] opacity-70', fill: '#7138C8' },
+          { className: 'top-[38%] left-[11%] hidden h-6 w-3.5 rotate-[52deg] opacity-65 sm:block', fill: '#9A6AD8' },
+          { className: 'top-[36%] right-[12%] hidden h-5 w-3 -rotate-[46deg] opacity-70 sm:block', fill: '#B9A2EF' },
+          { className: 'bottom-[24%] left-[16%] hidden h-4 w-2.5 -rotate-[18deg] opacity-75 md:block', fill: '#7138C8' },
+          { className: 'bottom-[22%] right-[17%] h-5 w-3 rotate-[38deg] opacity-70', fill: '#9A6AD8' },
+          { className: 'bottom-[11%] left-[39%] hidden h-4 w-2.5 rotate-[64deg] opacity-65 lg:block', fill: '#B9A2EF' },
+          { className: 'top-[11%] left-[41%] hidden h-4 w-2.5 -rotate-[58deg] opacity-65 lg:block', fill: '#9A6AD8' },
+        ].map((petal, idx) => (
+          <div
+            key={idx}
+            aria-hidden="true"
+            className={`pointer-events-none absolute select-none ${petal.className}`}
+          >
+            <svg data-air-flower viewBox="0 0 24 40" className="h-full w-full">
+              <path
+                d="M12 1C18 9 22 19 20 29C18.5 35.5 15.5 39 12 39C8.5 39 5.5 35.5 4 29C2 19 6 9 12 1Z"
+                fill={petal.fill}
+                fillOpacity="0.45"
+              />
+            </svg>
+          </div>
+        ))}
 
         {/* Live Bihar IST corner badge matching reference */}
-        <div className="relative z-10 mx-auto flex max-w-7xl justify-end px-4 pt-6 sm:px-8">
+        <div className="relative z-10 mx-auto flex max-w-7xl justify-end px-4 pt-5 sm:px-8 sm:pt-6">
           <div className="inline-flex flex-col items-center rounded-[999px] border border-ink/30 bg-sage px-4 py-1.5 text-center text-ink">
             <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink/80">
               Bihar · IST
@@ -138,32 +229,32 @@ export function HomePage() {
           </div>
         </div>
 
-        <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 pt-20 pb-28 text-center sm:px-8 sm:pt-12 sm:pb-24 lg:pt-16 lg:pb-28">
+        <div className="relative z-10 mx-auto flex max-w-xl flex-col items-center px-5 pt-14 pb-24 text-center sm:px-8 sm:pt-12 sm:pb-24 md:max-w-2xl lg:max-w-4xl lg:pt-16 lg:pb-28">
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-violet">
             {SITE_CONFIG.brandName} · {SITE_CONFIG.origin}
           </p>
-          <h1 className="mt-5 font-serif text-5xl font-semibold tracking-tight text-ink sm:text-6xl lg:text-7xl">
+          <h1 className="mt-5 font-serif text-4xl font-semibold tracking-tight text-ink sm:text-6xl lg:text-7xl">
             {headlineLines.map((line) => (
               <span key={line} className="block">
                 {line}
               </span>
             ))}
           </h1>
-          <p className="mt-6 max-w-[540px] text-base leading-relaxed text-ink/85 sm:text-lg">
+          <p className="mt-5 max-w-[540px] text-base leading-relaxed text-ink/85 sm:mt-6 sm:text-lg">
             {HOME_DATA.hero.subheadline}
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-8 flex w-full max-w-sm flex-col items-stretch justify-center gap-3 sm:mt-9 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             <Link
               to={HOME_DATA.hero.primaryCta.to}
-              className="inline-flex items-center gap-2 rounded-[999px] bg-ink px-6 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-sand transition-colors duration-300 hover:bg-violet hover:text-white active:scale-98"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[999px] bg-ink px-6 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-sand transition-colors duration-300 hover:bg-violet hover:text-white active:scale-98"
             >
               <span>{HOME_DATA.hero.primaryCta.label}</span>
               <ArrowRight className="h-3.5 w-3.5 text-lavender" aria-hidden="true" />
             </Link>
             <Link
               to={HOME_DATA.hero.secondaryCta.to}
-              className="inline-flex items-center gap-2 rounded-[999px] border border-ink/35 bg-card px-6 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-ink transition-colors duration-300 hover:border-violet hover:text-violet active:scale-98"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[999px] border border-ink/35 bg-card px-6 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-ink transition-colors duration-300 hover:border-violet hover:text-violet active:scale-98"
             >
               <span>{HOME_DATA.hero.secondaryCta.label}</span>
             </Link>
@@ -259,7 +350,7 @@ export function HomePage() {
                   {/* Floating numbered circular badge overlapping top-left corner */}
                   <span
                     aria-hidden="true"
-                    className="absolute -top-4 -left-3 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-ink bg-ink font-mono text-xs font-semibold text-sand"
+                    className="absolute -top-3.5 left-3 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-ink bg-ink font-mono text-xs font-semibold text-sand sm:-top-4 sm:-left-3"
                   >
                     {grade.code}
                   </span>
@@ -349,7 +440,7 @@ export function HomePage() {
               <div
                 key={item.code}
                 data-reveal-item
-                className="flex flex-col gap-1.5 rounded-[999px] border border-ink bg-ink px-7 py-4 text-sand sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+                className="flex flex-col gap-1.5 rounded-2xl border border-ink bg-ink px-5 py-4 text-sand sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:rounded-[999px] sm:px-7"
               >
                 <div className="flex items-center gap-3">
                   <span className="font-mono text-xs tracking-[0.16em] text-sage">
@@ -410,6 +501,66 @@ export function HomePage() {
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Our Production: Authentic Bihar Field & Popping Craft */}
+      <section className="relative overflow-hidden border-b border-ink/20 bg-stone py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+          <div data-reveal className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-violet">
+                {HOME_DATA.productionGallery.eyebrow}
+              </p>
+              <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl lg:text-5xl">
+                {HOME_DATA.productionGallery.title}
+              </h2>
+            </div>
+            <p className="max-w-md text-sm leading-relaxed text-ink/80 sm:text-base">
+              {HOME_DATA.productionGallery.subtitle}
+            </p>
+          </div>
+
+          <div
+            data-reveal-stagger
+            className="mt-14 grid gap-8 md:grid-cols-3"
+          >
+            {HOME_DATA.productionGallery.items.map((item) => (
+              <article
+                key={item.step}
+                data-reveal-item
+                className="relative flex flex-col rounded-xl border border-ink/25 bg-card"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-3.5 left-3 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-ink bg-ink font-mono text-xs font-semibold text-sand sm:-top-4 sm:-left-3"
+                >
+                  {item.step}
+                </span>
+
+                <div className="aspect-[4/5] overflow-hidden rounded-t-xl border-b border-ink/20 bg-sand">
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-[1.02]"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <span className="font-mono text-xs uppercase tracking-[0.18em] text-violet">
+                    {item.stage}
+                  </span>
+                  <h3 className="mt-2 font-serif text-2xl font-semibold text-ink">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/80">
+                    {item.description}
+                  </p>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>

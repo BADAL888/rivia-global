@@ -28,6 +28,7 @@ export function MarketsPage() {
         eyebrow={MARKETS_DATA.hero.eyebrow}
         title={MARKETS_DATA.hero.title}
         subtitle={MARKETS_DATA.hero.subtitle}
+        floralLayout="markets"
       />
 
       {/* International Buyer Introduction */}

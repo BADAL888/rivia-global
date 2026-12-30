@@ -26,6 +26,8 @@ export function AboutPage() {
         eyebrow={ABOUT_DATA.hero.eyebrow}
         title={ABOUT_DATA.hero.title}
         subtitle={ABOUT_DATA.hero.subtitle}
+        floralRich
+        floralLayout="about"
       />
 
       {/* Our Story */}

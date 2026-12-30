@@ -84,27 +84,39 @@ export function CtaBanner({
         </div>
 
         <div className="flex flex-col items-start gap-3 sm:items-end">
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
             <Link
               to={primaryTo}
-              className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-sand transition-colors duration-300 hover:bg-violet hover:text-white active:scale-98"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-sand transition-colors duration-300 hover:bg-violet hover:text-white active:scale-98"
             >
               <span>{primaryLabel}</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
             <Link
               to={secondaryTo}
-              className="inline-flex items-center gap-2 rounded-full border border-ink/30 bg-card px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-ink transition-colors duration-300 hover:border-violet hover:text-violet active:scale-98"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-ink/30 bg-card px-5 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-ink transition-colors duration-300 hover:border-violet hover:text-violet active:scale-98"
             >
               <span>{secondaryLabel}</span>
             </Link>
           </div>
-          <a
-            href={`mailto:${SITE_CONFIG.email}`}
-            className="font-mono text-xs text-ink/75 underline-offset-4 hover:text-violet hover:underline"
-          >
-            {SITE_CONFIG.email}
-          </a>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <a
+              href={`mailto:${SITE_CONFIG.email}`}
+              className="font-mono text-xs text-ink/75 underline-offset-4 hover:text-violet hover:underline"
+            >
+              {SITE_CONFIG.email}
+            </a>
+            {SITE_CONFIG.whatsapp.enabled && (
+              <a
+                href={SITE_CONFIG.whatsapp.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-xs text-ink/75 underline-offset-4 hover:text-violet hover:underline"
+              >
+                WhatsApp: {SITE_CONFIG.whatsapp.number}
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </section>

@@ -20,6 +20,7 @@ export function PrivacyPage() {
         eyebrow={PRIVACY_DATA.hero.eyebrow}
         title={PRIVACY_DATA.hero.title}
         subtitle={PRIVACY_DATA.hero.subtitle}
+        floralLayout="privacy"
       />
 
       <section className="bg-sand py-16 lg:py-24">

@@ -48,6 +48,7 @@ export function QualityPage() {
         eyebrow={QUALITY_DATA.hero.eyebrow}
         title={QUALITY_DATA.hero.title}
         subtitle={QUALITY_DATA.hero.subtitle}
+        floralLayout="quality"
       />
 
       {/* Quality Intro */}

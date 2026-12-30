@@ -13,13 +13,12 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-8 lg:py-16">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.85fr_0.85fr_1.15fr]">
           <div>
-            <Link to="/" className="inline-flex items-center gap-3 text-ink">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ink text-sand">
-                <BrandMark />
-              </span>
-              <span className="font-serif text-2xl font-semibold tracking-tight text-ink">
-                {SITE_CONFIG.brandName}
-              </span>
+            <Link
+              to="/"
+              className="inline-flex items-center transition-opacity duration-300 hover:opacity-85"
+              aria-label="Rivia Global Home"
+            >
+              <BrandMark className="h-14 w-auto sm:h-16" alt="Rivia Global" />
             </Link>
 
             <p className="mt-4 font-serif text-lg font-medium text-violet">
@@ -87,12 +86,14 @@ export function Footer() {
               {SITE_CONFIG.whatsapp.enabled && (
                 <li className="flex items-center gap-3">
                   <MessageCircle className="h-4 w-4 shrink-0 text-violet" aria-hidden="true" />
-                  <Link
-                    to="/contact"
+                  <a
+                    href={SITE_CONFIG.whatsapp.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="transition-colors duration-300 hover:text-violet"
                   >
-                    {SITE_CONFIG.whatsapp.label}
-                  </Link>
+                    {SITE_CONFIG.whatsapp.number} (WhatsApp)
+                  </a>
                 </li>
               )}
             </ul>

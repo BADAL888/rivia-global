@@ -3,6 +3,7 @@ import {
   buildEnquiryEmailHtml,
   onRequest,
   onRequestPost,
+  resetRateLimitForTests,
   type Env,
 } from '../functions/api/enquiry';
 
@@ -22,6 +23,7 @@ const validBody = {
 };
 
 afterEach(() => {
+  resetRateLimitForTests();
   vi.restoreAllMocks();
 });
 
@@ -202,5 +204,108 @@ describe('onRequest & onRequestPost', () => {
       env: { RESEND_API_KEY: 're_live_mock_key' },
     });
     expect(response2.status).toBe(502);
+  });
+
+  it('enforces JSON Content-Type, Origin/CSRF checks, and API security headers', async () => {
+    const wrongContentType = new Request('https://riviaglobal.com/api/enquiry', {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify(validBody),
+    });
+    const res415 = await onRequestPost({ request: wrongContentType, env: {} });
+    expect(res415.status).toBe(415);
+    expect(res415.headers.get('X-Content-Type-Options')).toBe('nosniff');
+    expect(res415.headers.get('X-Frame-Options')).toBe('DENY');
+    expect(res415.headers.get('Referrer-Policy')).toBe('no-referrer');
+    expect(res415.headers.get('Content-Security-Policy')).toContain("default-src 'none'");
+
+    const crossSiteReq = new Request('https://riviaglobal.com/api/enquiry', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Origin: 'https://evil.example',
+      },
+      body: JSON.stringify(validBody),
+    });
+    const res403Origin = await onRequestPost({ request: crossSiteReq, env: {} });
+    expect(res403Origin.status).toBe(403);
+
+    const secFetchCrossSite = new Request('https://riviaglobal.com/api/enquiry', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Sec-Fetch-Site': 'cross-site',
+      },
+      body: JSON.stringify(validBody),
+    });
+    const res403FetchSite = await onRequestPost({ request: secFetchCrossSite, env: {} });
+    expect(res403FetchSite.status).toBe(403);
+  });
+
+  it('rate-limits repeated submissions from the same IP with 429', async () => {
+    for (let i = 0; i < 5; i += 1) {
+      const req = new Request('https://riviaglobal.com/api/enquiry', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'CF-Connecting-IP': '203.0.113.10',
+        },
+        body: JSON.stringify(validBody),
+      });
+      const res = await onRequestPost({ request: req, env: {} });
+      expect(res.status).toBe(503);
+    }
+
+    const sixthReq = new Request('https://riviaglobal.com/api/enquiry', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'CF-Connecting-IP': '203.0.113.10',
+      },
+      body: JSON.stringify(validBody),
+    });
+    const res429 = await onRequestPost({ request: sixthReq, env: {} });
+    expect(res429.status).toBe(429);
+    expect(Number(res429.headers.get('Retry-After'))).toBeGreaterThan(0);
+  });
+
+  it('verifies Turnstile token when TURNSTILE_SECRET_KEY is configured', async () => {
+    const missingTokenReq = new Request('https://riviaglobal.com/api/enquiry', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(validBody),
+    });
+    const resMissing = await onRequestPost({
+      request: missingTokenReq,
+      env: { RESEND_API_KEY: 're_test', TURNSTILE_SECRET_KEY: 'turnstile_secret' },
+    });
+    expect(resMissing.status).toBe(403);
+
+    const fetchSpy = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ success: true }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        })
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify({ id: 'email_123' }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        })
+      );
+
+    const validTurnstileReq = new Request('https://riviaglobal.com/api/enquiry', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...validBody, turnstileToken: 'valid_token_abc' }),
+    });
+    const resOk = await onRequestPost({
+      request: validTurnstileReq,
+      env: { RESEND_API_KEY: 're_test', TURNSTILE_SECRET_KEY: 'turnstile_secret' },
+    });
+    expect(resOk.status).toBe(200);
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
   });
 });

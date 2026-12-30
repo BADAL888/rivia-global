@@ -44,6 +44,20 @@ export const HOME_DATA = {
         alt: 'Three-quarter bloom of purple Euryale ferox lotus covered in morning dew',
       },
     },
+    mediaGallery: {
+      premium: {
+        src: '/images/makhana-premium.png',
+        alt: 'Premium Indian Makhana export lot, white kernels in premium packaging',
+      },
+      bulk: {
+        src: '/images/makhana-bulk.png',
+        alt: 'Bulk export cartons of Indian Makhana for international distribution',
+      },
+      retail: {
+        src: '/images/makhana-retail.png',
+        alt: 'Retail ready Makhana packs for global supermarket shelves',
+      },
+    },
   },
   intro: {
     eyebrow: 'INDIAN MAKHANA EXPORT',
@@ -88,6 +102,41 @@ export const HOME_DATA = {
       'Guided by family agricultural roots and a respectful commitment to the communities who cultivate Euryale ferox.',
     image: '/images/bihar-sourcing.jpg',
     imageAlt: 'Traditional lotus pond wetland landscape in Bihar, India at soft morning light',
+  },
+  productionGallery: {
+    eyebrow: 'OUR PRODUCTION',
+    title: 'From Bihar wetlands to freshly popped harvest',
+    subtitle:
+      'Authentic field and roasting craft in Bihar, where raw Euryale ferox seeds are harvested, sun dried, and hand popped before export grading.',
+    items: [
+      {
+        step: '01',
+        stage: 'Pond Seed Harvest',
+        title: 'Raw & dried Euryale ferox seeds',
+        description:
+          'Mature seeds gathered directly from Bihar lotus ponds and prepared for traditional drying prior to roasting.',
+        image: '/images/production-seeds.jpg',
+        alt: 'Two hands holding raw reddish and dried black Euryale ferox Makhana seeds beside a Bihar lotus pond',
+      },
+      {
+        step: '02',
+        stage: 'Traditional Popping',
+        title: 'Freshly popped harvest batches',
+        description:
+          'Skilled roasting transforms dried kernels into crisp, naturally ivory popped Makhana ready for sorting.',
+        image: '/images/production-harvest.jpg',
+        alt: 'Hand holding freshly popped white Makhana kernels in front of a large Bihar harvest pile',
+      },
+      {
+        step: '03',
+        stage: 'Hand Selection',
+        title: 'Woven basket lot inspection',
+        description:
+          'Popped batches are inspected by hand over woven baskets before sieve grading into 5 Suta, 6 Suta, and 6+ Suta lots.',
+        image: '/images/production-basket.jpg',
+        alt: 'Hand holding popped Makhana kernels over a traditional woven basket filled with freshly popped fox nuts',
+      },
+    ],
   },
   qualityPreview: {
     eyebrow: 'QUALITY ASSURANCE',

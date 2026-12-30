@@ -287,6 +287,7 @@ describe('data integrity, non-fabrication, and static assets', () => {
       ABOUT_DATA.legacy.image,
       QUALITY_DATA.intro.image,
       MARKETS_DATA.intro.image,
+      ...HOME_DATA.productionGallery.items.map((item) => item.image),
       ...MAKHANA_GRADES.map((g) => g.image),
     ];
 
@@ -294,5 +295,17 @@ describe('data integrity, non-fabrication, and static assets', () => {
       const fullPath = path.resolve(process.cwd(), 'public', relativeImg.replace(/^\//, ''));
       expect(fs.existsSync(fullPath)).toBe(true);
     }
+  });
+
+  it('configures Cloudflare Pages security headers in public/_headers', () => {
+    const headersPath = path.resolve(process.cwd(), 'public/_headers');
+    const headersContent = fs.readFileSync(headersPath, 'utf8');
+    expect(headersContent).toContain('Strict-Transport-Security:');
+    expect(headersContent).toContain('Content-Security-Policy:');
+    expect(headersContent).toContain("frame-ancestors 'none'");
+    expect(headersContent).toContain('X-Frame-Options: DENY');
+    expect(headersContent).toContain('X-Content-Type-Options: nosniff');
+    expect(headersContent).toContain('Referrer-Policy: strict-origin-when-cross-origin');
+    expect(headersContent).toContain('Permissions-Policy:');
   });
 });

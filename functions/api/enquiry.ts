@@ -8,6 +8,8 @@ export interface Env {
   RESEND_API_KEY?: string;
   ENQUIRY_TO_EMAIL?: string;
   ENQUIRY_FROM_EMAIL?: string;
+  TURNSTILE_SECRET_KEY?: string;
+  ALLOWED_ORIGINS?: string;
 }
 
 interface RequestContext {
@@ -17,6 +19,10 @@ interface RequestContext {
 
 const MAX_REQUEST_BYTES = 16 * 1024;
 const RESEND_TIMEOUT_MS = 8000;
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_MAX_REQUESTS = 5;
+
+const rateLimitStore = new Map<string, number[]>();
 
 const GRADE_DISPLAY_NAMES: Record<EnquiryPayload['preferredGrade'], string> = {
   '5-suta': '5 Suta Makhana',
@@ -34,9 +40,134 @@ function jsonResponse(
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'DENY',
+      'Referrer-Policy': 'no-referrer',
+      'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
       ...extraHeaders,
     },
   });
+}
+
+export function resetRateLimitForTests(): void {
+  rateLimitStore.clear();
+}
+
+function getClientIp(request: Request): string {
+  const cfIp = request.headers.get('cf-connecting-ip')?.trim();
+  if (cfIp) {
+    return cfIp;
+  }
+  const forwarded = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
+  if (forwarded) {
+    return forwarded;
+  }
+  return 'unknown';
+}
+
+function checkRateLimit(clientKey: string, now = Date.now()): { allowed: boolean; retryAfterSec: number } {
+  if (clientKey === 'unknown') {
+    return { allowed: true, retryAfterSec: 0 };
+  }
+
+  const cutoff = now - RATE_LIMIT_WINDOW_MS;
+  const existing = (rateLimitStore.get(clientKey) ?? []).filter((ts) => ts > cutoff);
+
+  if (existing.length >= RATE_LIMIT_MAX_REQUESTS) {
+    const oldest = existing[0] ?? now;
+    const retryAfterSec = Math.max(1, Math.ceil((oldest + RATE_LIMIT_WINDOW_MS - now) / 1000));
+    rateLimitStore.set(clientKey, existing);
+    return { allowed: false, retryAfterSec };
+  }
+
+  existing.push(now);
+  rateLimitStore.set(clientKey, existing);
+
+  if (rateLimitStore.size > 1000) {
+    for (const [key, timestamps] of rateLimitStore.entries()) {
+      if (timestamps.every((ts) => ts <= cutoff)) {
+        rateLimitStore.delete(key);
+      }
+    }
+  }
+
+  return { allowed: true, retryAfterSec: 0 };
+}
+
+function isAllowedOrigin(originHeader: string, requestUrl: string, extraAllowed?: string): boolean {
+  let parsedOrigin: URL;
+  let parsedRequest: URL;
+  try {
+    parsedOrigin = new URL(originHeader);
+    parsedRequest = new URL(requestUrl);
+  } catch {
+    return false;
+  }
+
+  if (parsedOrigin.origin === parsedRequest.origin) {
+    return true;
+  }
+
+  if (extraAllowed) {
+    const allowlist = extraAllowed
+      .split(',')
+      .map((item) => item.trim())
+      .filter(Boolean);
+    if (allowlist.includes(parsedOrigin.origin)) {
+      return true;
+    }
+  }
+
+  if (
+    parsedOrigin.protocol === 'https:' &&
+    (parsedOrigin.hostname === 'riviaglobal.com' ||
+      parsedOrigin.hostname === 'www.riviaglobal.com' ||
+      parsedOrigin.hostname.endsWith('.pages.dev'))
+  ) {
+    return true;
+  }
+
+  if (
+    parsedOrigin.protocol === 'http:' &&
+    (parsedOrigin.hostname === 'localhost' || parsedOrigin.hostname === '127.0.0.1')
+  ) {
+    return true;
+  }
+
+  return false;
+}
+
+async function verifyTurnstileToken(
+  secretKey: string,
+  token: string,
+  clientIp: string
+): Promise<boolean> {
+  if (!token) {
+    return false;
+  }
+  const body = new URLSearchParams({
+    secret: secretKey,
+    response: token,
+  });
+  if (clientIp !== 'unknown') {
+    body.set('remoteip', clientIp);
+  }
+
+  const verifyResponse = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body,
+    signal:
+      typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function'
+        ? AbortSignal.timeout(5000)
+        : undefined,
+  });
+
+  if (!verifyResponse.ok) {
+    return false;
+  }
+  const result = (await verifyResponse.json()) as { success?: boolean };
+  return result.success === true;
 }
 
 export function buildEnquiryEmailHtml(data: EnquiryPayload): string {
@@ -82,6 +213,52 @@ export function buildEnquiryEmailHtml(data: EnquiryPayload): string {
 export async function onRequestPost(context: RequestContext): Promise<Response> {
   const { request, env } = context;
 
+  const secFetchSite = request.headers.get('sec-fetch-site')?.trim().toLowerCase();
+  if (secFetchSite === 'cross-site') {
+    return jsonResponse(
+      {
+        ok: false,
+        message: 'Cross-site enquiry submissions are not permitted.',
+      },
+      403
+    );
+  }
+
+  const originHeader = request.headers.get('origin')?.trim();
+  if (originHeader && !isAllowedOrigin(originHeader, request.url, env.ALLOWED_ORIGINS)) {
+    return jsonResponse(
+      {
+        ok: false,
+        message: 'Origin not permitted for enquiry submissions.',
+      },
+      403
+    );
+  }
+
+  const contentType = request.headers.get('content-type')?.toLowerCase() ?? '';
+  if (!contentType.includes('application/json')) {
+    return jsonResponse(
+      {
+        ok: false,
+        message: 'Content-Type must be application/json.',
+      },
+      415
+    );
+  }
+
+  const clientIp = getClientIp(request);
+  const rateLimit = checkRateLimit(clientIp);
+  if (!rateLimit.allowed) {
+    return jsonResponse(
+      {
+        ok: false,
+        message: 'Too many enquiry attempts. Please wait a few minutes before trying again.',
+      },
+      429,
+      { 'Retry-After': String(rateLimit.retryAfterSec) }
+    );
+  }
+
   const contentLengthHeader = request.headers.get('content-length');
   if (contentLengthHeader) {
     const declaredBytes = Number(contentLengthHeader);
@@ -119,6 +296,16 @@ export async function onRequestPost(context: RequestContext): Promise<Response> 
     );
   }
 
+  if (rawText.trim().length === 0) {
+    return jsonResponse(
+      {
+        ok: false,
+        message: 'Enquiry payload is empty.',
+      },
+      400
+    );
+  }
+
   let rawBody: unknown;
   try {
     rawBody = JSON.parse(rawText);
@@ -144,6 +331,37 @@ export async function onRequestPost(context: RequestContext): Promise<Response> 
     );
   }
 
+  const turnstileSecret = env.TURNSTILE_SECRET_KEY?.trim();
+  if (turnstileSecret) {
+    const rawRecord = rawBody as Record<string, unknown>;
+    const token =
+      typeof rawRecord.turnstileToken === 'string'
+        ? rawRecord.turnstileToken.trim()
+        : typeof rawRecord['cf-turnstile-response'] === 'string'
+          ? rawRecord['cf-turnstile-response'].trim()
+          : '';
+    try {
+      const verified = await verifyTurnstileToken(turnstileSecret, token, clientIp);
+      if (!verified) {
+        return jsonResponse(
+          {
+            ok: false,
+            message: 'Human verification failed. Please retry your submission.',
+          },
+          403
+        );
+      }
+    } catch {
+      return jsonResponse(
+        {
+          ok: false,
+          message: 'Unable to verify anti-bot check right now. Please try again shortly.',
+        },
+        502
+      );
+    }
+  }
+
   const toEmail = env.ENQUIRY_TO_EMAIL?.trim() || 'exports@riviaglobal.com';
   const apiKey = env.RESEND_API_KEY?.trim();
   if (!apiKey) {
@@ -161,7 +379,9 @@ export async function onRequestPost(context: RequestContext): Promise<Response> 
   const payload = validation.data;
   const gradeLabel = GRADE_DISPLAY_NAMES[payload.preferredGrade] ?? payload.preferredGrade;
 
-  const subject = `Rivia Global Export Enquiry: ${gradeLabel} from ${payload.companyName}`;
+  const subject = `Rivia Global Export Enquiry: ${gradeLabel} from ${payload.companyName}`
+    .replace(/[\r\n\u0000-\u001F\u007F]/g, ' ')
+    .trim();
   const html = buildEnquiryEmailHtml(payload);
 
   try {

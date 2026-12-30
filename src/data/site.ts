@@ -6,7 +6,7 @@ export interface NavItem {
 
 export interface SocialLink {
   label: string;
-  platform: 'instagram' | 'facebook' | 'linkedin';
+  platform: 'instagram' | 'facebook' | 'linkedin' | 'x';
   url: string;
   enabled: boolean;
 }
@@ -22,8 +22,8 @@ export const SITE_CONFIG = {
   whatsapp: {
     enabled: true,
     label: 'WhatsApp Export Desk',
-    url: 'https://wa.me/',
-    note: 'Direct WhatsApp export desk number configurable prior to launch.',
+    number: '+91 83685 82690',
+    url: 'https://wa.me/918368582690',
   },
   socialNote: 'Official social media channels configurable prior to launch.',
   socialLinks: [
@@ -31,19 +31,25 @@ export const SITE_CONFIG = {
       label: 'Instagram',
       platform: 'instagram',
       url: 'https://www.instagram.com/riviaglobal',
-      enabled: false,
+      enabled: true,
     },
     {
       label: 'Facebook',
       platform: 'facebook',
-      url: 'https://www.facebook.com/riviaglobal',
-      enabled: false,
+      url: 'https://www.facebook.com/share/p/1DyKBofjQo/',
+      enabled: true,
     },
     {
       label: 'LinkedIn',
       platform: 'linkedin',
-      url: 'https://www.linkedin.com/company/riviaglobal',
-      enabled: false,
+      url: 'https://www.linkedin.com/in/pandit-sunil-kumar-52178a457',
+      enabled: true,
+    },
+    {
+      label: 'X',
+      platform: 'x',
+      url: 'https://x.com/riviagloval',
+      enabled: true,
     },
   ] satisfies SocialLink[],
   privateLabeling: {

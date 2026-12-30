@@ -163,7 +163,7 @@ export function ContactPage() {
   };
 
   const inputBaseClass =
-    'mt-2 w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-ink transition-colors duration-300 placeholder:text-ink/45 focus:border-violet';
+    'mt-2 min-h-[44px] w-full rounded-lg border bg-white px-3.5 py-2.5 text-base text-ink transition-colors duration-300 placeholder:text-ink/45 focus:border-violet sm:text-sm';
 
   return (
     <div ref={pageRef}>
@@ -171,6 +171,7 @@ export function ContactPage() {
         eyebrow={CONTACT_DATA.hero.eyebrow}
         title={CONTACT_DATA.hero.title}
         subtitle={CONTACT_DATA.hero.subtitle}
+        floralLayout="contact"
       />
 
       <section className="bg-sand py-16 lg:py-24">
@@ -225,8 +226,16 @@ export function ContactPage() {
                     <dt className="font-mono text-xs uppercase tracking-[0.14em] text-violet">
                       {SITE_CONFIG.whatsapp.label}
                     </dt>
-                    <dd className="mt-1 text-ink/85">
-                      Available upon initial export enquiry
+                    <dd className="mt-1">
+                      <a
+                        href={SITE_CONFIG.whatsapp.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-ink transition-colors duration-300 hover:text-violet"
+                      >
+                        {SITE_CONFIG.whatsapp.number}
+                      </a>
+                      <span className="block text-xs text-ink/70">India · Direct WhatsApp</span>
                     </dd>
                   </div>
                 </div>
@@ -574,7 +583,7 @@ export function ContactPage() {
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-sand transition-colors duration-300 hover:bg-violet hover:text-white active:scale-98 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-sand transition-colors duration-300 hover:bg-violet hover:text-white active:scale-98 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                 >
                   <Send className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{status === 'submitting' ? 'Sending...' : 'SEND ENQUIRY'}</span>
