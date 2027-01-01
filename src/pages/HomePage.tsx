@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { CommitmentToCareSection } from '../components/CommitmentToCareSection';
 import { CtaBanner } from '../components/CtaBanner';
 import { ScrollTextReveal } from '../components/ScrollTextReveal';
 import { HOME_DATA } from '../data/pages';
@@ -654,6 +655,8 @@ export function HomePage() {
           </article>
         </div>
       </section>
+
+      <CommitmentToCareSection />
 
       <CtaBanner />
     </div>

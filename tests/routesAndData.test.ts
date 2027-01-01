@@ -142,19 +142,19 @@ describe('routes and UI interactions', () => {
     expect(container.textContent).toContain('STAGE 04 OF 06');
   });
 
-  it('shows inline client validation errors and handles 200 and 503 API responses', async () => {
+  it('shows inline client validation errors and submits to FormSubmit without honeypot', async () => {
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce(
         new Response(
-          JSON.stringify({ ok: true, message: 'Thank you. Enquiry logged.' }),
+          JSON.stringify({ success: 'true', message: 'The form was submitted successfully.' }),
           { status: 200, headers: { 'Content-Type': 'application/json' } }
         )
       )
       .mockResolvedValueOnce(
         new Response(
-          JSON.stringify({ ok: false, message: 'Email delivery is not configured yet.' }),
-          { status: 503, headers: { 'Content-Type': 'application/json' } }
+          JSON.stringify({ success: 'false', message: 'Activation required.' }),
+          { status: 200, headers: { 'Content-Type': 'application/json' } }
         )
       );
     vi.stubGlobal('fetch', fetchMock);
@@ -204,8 +204,22 @@ describe('routes and UI interactions', () => {
     });
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
+    const [calledUrl, calledInit] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(calledUrl).toBe('https://formsubmit.co/ajax/exports@riviaglobal.com');
+    expect(calledInit.method).toBe('POST');
+    expect(calledInit.headers).toEqual({
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    });
+    const sentBody = JSON.parse(String(calledInit.body)) as Record<string, unknown>;
+    expect(sentBody.email).toBe('rohan@kapoorfoods.example');
+    expect(sentBody._subject).toBe('New export enquiry');
+    expect(sentBody._template).toBe('table');
+    expect(sentBody.preferredGrade).toBe('6-suta');
+    expect('website' in sentBody).toBe(false);
+    expect('submittedAfterMs' in sentBody).toBe(false);
+
     expect(container.textContent).toContain('Enquiry Submitted');
-    expect(container.textContent).toContain('Thank you. Enquiry logged.');
 
     vi.advanceTimersByTime(2000);
     act(fillValidForm);
@@ -213,7 +227,7 @@ describe('routes and UI interactions', () => {
       form!.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
     });
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(container.textContent).toContain('Email delivery is not configured yet.');
+    expect(container.textContent).toContain('exports@riviaglobal.com');
 
     vi.useRealTimers();
     vi.unstubAllGlobals();
@@ -288,6 +302,7 @@ describe('data integrity, non-fabrication, and static assets', () => {
       QUALITY_DATA.intro.image,
       MARKETS_DATA.intro.image,
       ...HOME_DATA.productionGallery.items.map((item) => item.image),
+      ...HOME_DATA.commitmentToCare.causes.map((cause) => cause.image),
       ...MAKHANA_GRADES.map((g) => g.image),
     ];
 
@@ -307,5 +322,12 @@ describe('data integrity, non-fabrication, and static assets', () => {
     expect(headersContent).toContain('X-Content-Type-Options: nosniff');
     expect(headersContent).toContain('Referrer-Policy: strict-origin-when-cross-origin');
     expect(headersContent).toContain('Permissions-Policy:');
+  });
+
+  it('configures custom domain CNAME and FormSubmit privacy disclosure', () => {
+    const cnamePath = path.resolve(process.cwd(), 'public/CNAME');
+    expect(fs.readFileSync(cnamePath, 'utf8').trim()).toBe('riviaglobal.com');
+    expect(JSON.stringify(PRIVACY_DATA)).toContain('FormSubmit');
+    expect(JSON.stringify(PRIVACY_DATA)).toContain('third-party form service');
   });
 });

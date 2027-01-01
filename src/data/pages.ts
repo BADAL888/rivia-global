@@ -156,6 +156,31 @@ export const HOME_DATA = {
     image: '/images/export-packaging.jpg',
     imageAlt: 'Clean bulk export cartons prepared for international Makhana trade',
   },
+  commitmentToCare: {
+    eyebrow: 'OUR COMMITMENT TO CARE',
+    percentage: '7%',
+    percentageLabel: 'OF EARNINGS',
+    headline: '7% of Our Earnings Dedicated to Giving Back.',
+    body: 'Grounded in gratitude for our heritage and community, Rivia Global dedicates 7% of its earnings toward two causes close to our values.',
+    causes: [
+      {
+        code: '01',
+        title: "Children's Welfare",
+        description:
+          "Supporting children's education, wellbeing, and brighter futures.",
+        image: '/images/care-children.jpg',
+        alt: 'Young Indian schoolchildren reading notebooks together in a sunlit courtyard classroom',
+      },
+      {
+        code: '02',
+        title: 'Cow Welfare',
+        description:
+          'Supporting cow shelters, nourishment, and compassionate care.',
+        image: '/images/care-cows.jpg',
+        alt: 'Gentle white Indian cows resting and fed fresh green fodder in a sunlit sanctuary shelter',
+      },
+    ],
+  },
 } as const;
 
 export const ABOUT_DATA = {
@@ -364,7 +389,7 @@ export const PRIVACY_DATA = {
     },
     {
       heading: 'Data Sharing & Retention',
-      body: 'Rivia Global does not sell or rent buyer contact details to third party marketers. Enquiry emails are transmitted through our configured transactional email provider solely to deliver your request to our export desk.',
+      body: 'Rivia Global does not sell or rent buyer contact details to third party marketers. Enquiries are delivered through FormSubmit, a third-party form service, solely to forward your request to our export desk at exports@riviaglobal.com.',
     },
     {
       heading: 'Contact Regarding Your Data',

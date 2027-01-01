@@ -12,24 +12,21 @@ const baseSecurityHeaders = {
   'Cross-Origin-Resource-Policy': 'same-origin',
 };
 
-const rawBase = process.env.VITE_BASE_PATH?.trim() || '/';
-const normalizedBase = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
-
 export default defineConfig({
-  base: normalizedBase,
+  base: '/',
   plugins: [react(), tailwindcss()],
   server: {
     headers: {
       ...baseSecurityHeaders,
       'Content-Security-Policy':
-        "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' ws: wss:; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'",
+        "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' https://formsubmit.co ws: wss:; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'",
     },
   },
   preview: {
     headers: {
       ...baseSecurityHeaders,
       'Content-Security-Policy':
-        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'",
+        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self' https://formsubmit.co; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'",
     },
   },
 });

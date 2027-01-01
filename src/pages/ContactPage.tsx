@@ -116,33 +116,46 @@ export function ContactPage() {
     setStatus('submitting');
 
     try {
-      const response = await fetch('/api/enquiry', {
+      const validated = validation.data;
+      const formSubmitPayload = {
+        fullName: validated.fullName,
+        companyName: validated.companyName,
+        businessEmail: validated.businessEmail,
+        email: validated.businessEmail,
+        phoneWhatsapp: validated.phoneWhatsapp,
+        country: validated.country,
+        destinationPort: validated.destinationPort,
+        preferredGrade: validated.preferredGrade,
+        requiredQuantity: validated.requiredQuantity,
+        packagingRequirements: validated.packagingRequirements,
+        additionalMessage: validated.additionalMessage,
+        _subject: 'New export enquiry',
+        _template: 'table',
+      };
+
+      const response = await fetch('https://formsubmit.co/ajax/exports@riviaglobal.com', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          Accept: 'application/json',
         },
-        body: JSON.stringify(payload),
+        body: JSON.stringify(formSubmitPayload),
       });
 
-      let responseData: { ok?: boolean; message?: string; errors?: ValidationErrorMap } = {};
+      let responseData: { success?: string | boolean; message?: string } = {};
       try {
         responseData = (await response.json()) as {
-          ok?: boolean;
+          success?: string | boolean;
           message?: string;
-          errors?: ValidationErrorMap;
         };
       } catch {
         responseData = {};
       }
 
-      if (!response.ok || !responseData.ok) {
+      if (!response.ok || responseData.success !== 'true') {
         setStatus('error');
-        if (responseData.errors) {
-          setErrors(responseData.errors);
-        }
         setServerMessage(
-          responseData.message ||
-            'Unable to send your enquiry right now. Please email exports@riviaglobal.com directly.'
+          'Unable to send your enquiry right now. Please email exports@riviaglobal.com directly.'
         );
         return;
       }

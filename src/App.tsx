@@ -28,7 +28,7 @@ export function AppRoutes() {
 
 export function App() {
   return (
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
+    <BrowserRouter basename="/">
       <AppRoutes />
     </BrowserRouter>
   );
