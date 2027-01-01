@@ -6,6 +6,7 @@ import {
   resetRateLimitForTests,
   type Env,
 } from '../functions/api/enquiry';
+import worker from '../src/worker';
 
 const validBody = {
   fullName: 'Elena Vance',
@@ -307,5 +308,21 @@ describe('onRequest & onRequestPost', () => {
     });
     expect(resOk.status).toBe(200);
     expect(fetchSpy).toHaveBeenCalledTimes(2);
+  });
+
+  it('routes /api/enquiry via Worker entrypoint and delegates other requests to ASSETS', async () => {
+    const assetsFetch = vi
+      .fn()
+      .mockResolvedValue(new Response('<html>ok</html>', { status: 200 }));
+
+    const apiReq = new Request('https://riviaglobal.com/api/enquiry', { method: 'GET' });
+    const apiRes = await worker.fetch(apiReq, { ASSETS: { fetch: assetsFetch } });
+    expect(apiRes.status).toBe(405);
+    expect(assetsFetch).not.toHaveBeenCalled();
+
+    const staticReq = new Request('https://riviaglobal.com/about', { method: 'GET' });
+    const staticRes = await worker.fetch(staticReq, { ASSETS: { fetch: assetsFetch } });
+    expect(staticRes.status).toBe(200);
+    expect(assetsFetch).toHaveBeenCalledWith(staticReq);
   });
 });

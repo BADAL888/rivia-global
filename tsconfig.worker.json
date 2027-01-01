@@ -14,5 +14,5 @@
     "noFallthroughCasesInSwitch": true,
     "types": ["@cloudflare/workers-types"]
   },
-  "include": ["functions", "src/lib/enquiryValidation.ts"]
+  "include": ["functions", "src/worker.ts", "src/lib/enquiryValidation.ts"]
 }
