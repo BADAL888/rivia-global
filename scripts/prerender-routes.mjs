@@ -42,7 +42,7 @@ const routes = [
     slug: 'privacy',
     title: 'Privacy Policy | Rivia Global',
     description:
-      'How Rivia Global handles business contact details and export enquiries submitted through FormSubmit.',
+      'How Rivia Global handles business contact details and export enquiries submitted through our export enquiry desk.',
   },
 ];
 

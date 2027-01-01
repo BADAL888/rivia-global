@@ -389,7 +389,7 @@ export const PRIVACY_DATA = {
     },
     {
       heading: 'Data Sharing & Retention',
-      body: 'Rivia Global does not sell or rent buyer contact details to third party marketers. Enquiries are delivered through FormSubmit, a third-party form service, solely to forward your request to our export desk at exports@riviaglobal.com.',
+      body: 'Rivia Global does not sell or rent buyer contact details to third party marketers. Enquiry emails are transmitted through our configured transactional email provider (Resend) via our Cloudflare Pages API solely to deliver your request to our export desk at exports@riviaglobal.com.',
     },
     {
       heading: 'Contact Regarding Your Data',
